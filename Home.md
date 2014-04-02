@@ -1,1 +1,1 @@
-Welcome to the Common-Perl wiki!
+Welcome to the Common-Perl wiki!  Since we haven't had an official build yet, this wiki is empty for now. :(
