@@ -42,6 +42,8 @@ The algorithm used to generate the tripcode is outlined below, and is a variatio
 
 =head2 Methods
 
+Only public methods are documented.
+
 =over 12
 
 =item C<GetTripcode(NameAndPassword [, TripcodeSeperator])>
