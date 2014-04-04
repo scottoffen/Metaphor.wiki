@@ -61,10 +61,7 @@ Attempts to converts a base 10 number to a string of characters using the intern
 
 At some point I'd like to implement methods that would convert plain text to/from base x number systems, but I've yet to have a need for it.
 
-I need improved error handling for the following scenarios:
-- duplicate characters in the input
-- a string  of characters instead of a single character is in the input array
-- ConvertToBase10 is passed a character not in it's numbering system
+I need improved error handling for when ConvertToBase10 is passed a character not in it's numbering system.
 
 =head1 AUTHOR
 
