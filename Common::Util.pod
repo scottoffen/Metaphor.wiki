@@ -153,12 +153,15 @@ Returns a random number between 0 and RANGE, adds optional OFFSET to value befor
 
 Returns a random alpha-numeric string of LENGTH length (which defaults to 10 if not provided).
 
-=item C<TrimString()>
+=item C<TrimString(VALUE)>
+
+Returns the value after removing extra leading and trailing whitespace.
+
 =back
 
 =head1 TODO
 
-Improve the credit card checking algorithm to determine if the actual number passed in is potentially a valid card number. 
+Implement the L<Luhn algorithm|http://en.wikipedia.org/wiki/Luhn_algorithm> in IsCreditCard method. 
 
 =head1 AUTHOR
 
