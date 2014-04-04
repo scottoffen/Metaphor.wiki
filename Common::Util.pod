@@ -19,13 +19,18 @@ Common::Util - All kinds of fun little utility methods that get used all the fre
     # Generates a random number between 2 and 11
     my $randnum = RandomNumber(10, 2);
 
+
     #----- F O R M A T T E R S -----#
 
     # Removes all white space before and after a string
     my $trimmed = TrimString("  	trimmed	  ");
 
     # Formats a phone number: (888) 999-1212
-    my $fphone = FormatPhone("888-999-1212");
+    my $phone1 = FormatPhone("888-999-1212");
+    my $phone2 = FormatPhone("888.999.1212");
+    my $phone3 = FormatPhone("888.999-1212");
+    my $phone4 = FormatPhone(8889991212);
+
 
     #----- V A L I D A T O R S -----#
 
@@ -45,6 +50,23 @@ Common::Util - All kinds of fun little utility methods that get used all the fre
     IsNumber(+5.6);                                 # true
     IsNumber(-22);                                  # true
     IsNumber('1.z');                                # false
+
+    IsNumberInRange(100,1,100);                     # true
+    IsNumberInRange(50,1,100);                      # true
+    IsNumberInRange(1,1,100);                       # true
+    IsNumberInRange(100,1,50);                      # false
+    IsNumberInRange(100,50,1);                      # false
+
+    IsPhone(5552323);                               # false
+    IsPhone(222555444);                             # false
+    IsPhone(2225558887);                            # 2225558887 (true)
+    IsPhone('(222) 555-8887');                      # 2225558887 (true)
+
+    IsIPAddress('1.0.0.0');                         # true
+    IsIPAddress('255.255.255.255');                 # true
+    IsIPAddress('255.255.255.256');                 # false
+    IsIPAddress('255.a.255.256');                   # false
+
 
 =head1 DESCRIPTION
 
