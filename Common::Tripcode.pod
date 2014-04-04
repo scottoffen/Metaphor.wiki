@@ -1,0 +1,75 @@
+=head1 NAME
+
+Common::Tripcode - Implements a basic tripcode algorithm for pseudo-registration systems.
+
+=head1 SYNOPSIS
+
+    use Common::Tripcode; # exports GetTripcode by default
+
+    my $tripcode = GetTripcode('name#password');
+    print $tripcode;
+
+    # output:
+    # name!zwK2bfx.2U
+
+=head1 DESCRIPTION
+
+Tripcodes can help verify a user's identity to others, and are a type of pseudo-registration. To use a tripcode, append a name (e.g., username or real name) with a hash mark ("#") followed by a word or short phrase (e.g. "name#password"). A hash unique to that particular word or phrase will be generated. The previous example would return "name!zwK2bfx.2U".
+
+B<NOTE: Tripcodes are not secure, and can be cracked with relative ease.  This module does not support "secure" tripcodes.>
+
+=head2 Algorithm
+
+The algorithm used to generate the tripcode is outlined below, and is a variation on the one described on L<wikipedia|http://en.wikipedia.org/wiki/File:Tripcode_generation_diagram.svg> here.
+
+1. Split username and password on the first occurrence of the '#'.
+
+2. Generate salt by taking the second and third characters of the string produced after appending the name part with 'H..'. [1]
+
+3. Replace any character in password part not between ASCII 46 (.) and 122 (z) inclusive with a period (.).
+
+4. Replace any of the characters in the set :;<=>?@[]^_` found in the password part with the corresponding character from the set ABCDEFGabcdef.
+
+5. Call the crypt() function with the input and salt.
+
+6. Return the last 10 characters. (compressional data harvest)
+
+[1] By deriving salt from the name instead of the password, we decrease the statistical likelihood that two people who use the same password will have generated the same tripcode, and that two identical tripcodes will have been resultant of the same password.
+
+=head2 Methods
+
+=over 12
+
+=item C<GetTripcode(NameAndPassword [, TripcodeSeperator])>
+
+The I<NameAndPassword> input string is expected to be in the format of 'name#password'.  Returns a string with the tripcode in the format of 'name!tripcode'.
+
+The default tripcode separator is the bang (!).  An alternate tripcode separator can be passed in as a second argument, in which case it will be used instead.
+
+    use Common::Tripcode;
+
+    my $tripcode1 = GetTripcode('name#password');
+    my $tripcode2 = GetTripcode('name#password', '%');
+    print "$tripcode1\n$tripcode2";
+
+    # output:
+    # name!zwK2bfx.2U
+    # name%zwK2bfx.2U
+
+Use of an alternate tripcode separator does not impact the generation of the tripcode.
+
+=back
+
+=head1 TODO
+
+Implement I<GetTripPhrase> method described L<here|http://worrydream.com/tripphrase/>.
+
+=head1 AUTHOR
+
+L<Scott Offen|http://www.scottoffen.com/>
+
+=head1 DEPENDENCIES
+
+L<Encode>
+
+=cut
