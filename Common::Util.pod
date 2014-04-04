@@ -6,7 +6,11 @@ Common::Util - All kinds of fun little utility methods that get used all the fre
 
 =head1 SYNOPSIS
 
-    use Common::Util;
+    use Common::Util; # All of the methods below are exported by default
+
+    use Common::Util(':generators'); # Only exports generators
+    use Common::Util(':formatters'); # Only exports formatters
+    use Common::Util(':validators'); # Only exports validators
 
     #----- G E N E R A T O R S -----#
 
@@ -67,12 +71,22 @@ Common::Util - All kinds of fun little utility methods that get used all the fre
     IsIPAddress('255.255.255.256');                 # false
     IsIPAddress('255.a.255.256');                   # false
 
+    IsPostalCode('20500');                          # true
+    IsPostalCode('20500-1234');                     # true
+    IsPostalCode('K1A1B1');                         # true (Canadian)
+
+    IsCreditCard(12345678901234);                   # false
+    IsCreditCard(123456789012345);                  # true
+    IsCreditCard(1234567890123456);                 # true
+    IsCreditCard(12345678901234567);                # false
+
+    CompareString('adam', 'beth');                  # -1
+    CompareString('beth', 'adam');                  # 1
+    CompareString('adam', 'adam');                  # 0
 
 =head1 DESCRIPTION
 
-Create your own numbering systems using any arbitrary set of characters in any order, and convert to and from base 10 numbers!  Convert between two number systems using base 10 as an intermediary!
-
-B<Note:> This module does not convert plain text to a base x number.  If you want to convert plain text, you should first convert the text to a number.  I would suggest using L<perl's native ord function|http://perldoc.perl.org/functions/ord.html> to assist with that.
+An assortment of common helper methods for generating, formatting, and validating data.
 
 =head2 Methods
 
@@ -80,42 +94,71 @@ Only public methods are documented.
 
 =over 12
 
-=item C<new(STRING|ARRAY)>
 
-The input array is parsed into an array of L<ascii-printable characters|http://en.wikipedia.org/wiki/ASCII#ASCII_printable_characters> ordered by their first occurrence in the array and used as a numbering system.
+=item C<CompareString(STRINGA, STRINGB)>
 
-    # All three of these are using the same numbering system
-    my $foo = new Common::BaseX('scott offen');
-    my $bar = new Common::BaseX('scott', 'scott', 'offen', 'soften');
-    my $baz = new Common::BaseX('s', 'c', 'o', 't', 'f', 'e', 'n');
+Returns: (1) if STRINGB  is greater than STRINGA, (0) if STRINGA equals STRINGB or (-1) if STRINGA is greater than STRINGB.
 
-While this means that you I<can> pass a value multiple times, it is not recommended, as this will likely end up with results you did not intend.
+=item C<CreateGuid()>
 
-=item C<ConvertToBase10(STRING)>
+Returns a pseudo-guid as a 36 character string.
 
-Attempts to convert a string of characters to base 10 using the internal numbering system created when the object was initialized.  Any characters not in the number system will be stripped out prior to conversion.
+=item C<FormatPhone(PHONE_NUMBER)>
 
-    my $abc = new Common::BaseX('abc');
-    my $val = $abc->ConvertToBase10('abc');
+Attempts to formatt PHONE_NUMBER I<(888) 888-8888> and return the formatted string. At worst, returns the value passed in stripped of non-digit characters.
 
-    my $foo = $abc->ConvertToBase10('a9bc'); # Contains a value not in the numbering system
-    my $bar = $abc->ConvertToBase10('1abc'); # Contains a value not in the numbering system
-    my $baz = $abc->ConvertToBase10('abcZ'); # Contains a value not in the numbering system
+=item C<IsBool(VALUE)>
 
-    print "$val = $foo = $bar = $baz";
+Returns (1) if the value passed in is a 1 or a 0, otherwise returns (0).
 
-    # output
-    # 5 = 5 = 5 = 5
+=item C<IsCreditCard(VALUE)>
 
-=item C<ConvertFromBase10(INTEGER)>
+Returns (1) if the value passed in is 15 or 16 digits long, otherwise returns (0).
 
-Attempts to convert a base 10 number to a string of characters using the internal numbering system created when the object was initialized.  Returns a string result.
+=item C<IsEmail(VALUE)>
 
+Returns (1) if the value passed in matches the internal email regular expression, otherwise returns (0).
+
+=item C<IsGuid(VALUE)>
+
+Returns (1) if the value passed in is a 36 character guid, otherwise returns (0).
+
+See I<CreateGuid>.
+
+=item C<IsIPAddress(VALUE)>
+
+Returns (1) if the value passed in is an IPv4 address in the range of I<0.0.0.0> to I<255.255.255.255>, otherwise returns (0).
+
+=item C<IsNumber(VALUE)>
+
+Returns (1) if the value passed in is number-ish, otherwise returns (0).  Takes into consideration positive and negative signs and decimal values.
+
+=item C<IsNumberInRange(VALUE, MIN, MAX)>
+
+Returns (1) if the value passed in is between min and max (inclusive), otherwise returns (0).
+
+=item C<IsPhone(VALUE)>
+
+Returns the value passed in stripped of all non-digit characters if it contains at least 10 digits, otherwise returns (0).
+
+=item C<IsPostalCode(VALUE)>
+
+Returns (1) if the value passed in is formatted like an American (nnnnn or nnnnn-nnnn) or Canadian (xnx nxn or xnxnxn) postal code, otherwise returns (0).
+
+=item C<RandomNumber(RANGE [, OFFSET])>
+
+Returns a random number between 0 and RANGE, adds optional OFFSET to value before returning it.
+
+=item C<RandomString([LENGTH])>
+
+Returns a random alpha-numeric string of LENGTH length (which defaults to 10 if not provided).
+
+=item C<TrimString()>
 =back
 
 =head1 TODO
 
-At some point I'd like to implement methods that would convert plain text to/from base x number systems, but I've yet to have a need for it.
+Improve the credit card checking algorithm to determine if the actual number passed in is potentially a valid card number. 
 
 =head1 AUTHOR
 
@@ -123,6 +166,6 @@ At some point I'd like to implement methods that would convert plain text to/fro
 
 =head1 DEPENDENCIES
 
-L<Common::Logging|https://github.com/scottoffen/Common-Perl/wiki/Common::Logging>
+None
 
 =cut
