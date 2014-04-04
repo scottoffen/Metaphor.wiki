@@ -38,6 +38,8 @@ B<Note:> This module does not convert plain text to a base x number.  If you wan
 
 =head2 Methods
 
+Only public methods are documented.
+
 =over 12
 
 =item C<new(STRING|ARRAY)>
