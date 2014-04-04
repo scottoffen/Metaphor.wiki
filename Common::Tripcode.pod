@@ -48,6 +48,8 @@ Only public methods are documented.
 
 =item C<GetTripcode(NameAndPassword [, TripcodeSeperator])>
 
+I<[Exported]>
+
 The I<NameAndPassword> input string is expected to be in the format of 'name#password'.  Returns a string with the tripcode in the format of 'name!tripcode'.  Returns I<undef> if the input string cannot be parsed.
 
 The default tripcode separator is the bang (!).  An alternate tripcode separator can be passed in as a second argument, in which case it will be used instead.
@@ -74,8 +76,10 @@ Implement I<GetTripPhrase> method described L<here|http://worrydream.com/tripphr
 
 (c) Copyright 2011-2014 Scott Offen (L<http://www.scottoffen.com/>)
 
-=head1 DEPENDENCIES
+=head1 SEE ALSO
 
 Using L<Encode> to convert the password to L<Shift JIS|http://en.wikipedia.org/wiki/Shift_JIS>.
+
+My algorithm is loosely based on this L<tripcode generation diagram|http://en.wikipedia.org/wiki/File:Tripcode_generation_diagram.svg> on wikipedia.
 
 =cut
