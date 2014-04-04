@@ -1,0 +1,106 @@
+=pod
+
+=head1 NAME
+
+Common::Util - All kinds of fun little utility methods that get used all the freaking time!
+
+=head1 SYNOPSIS
+
+    use Common::Util;
+
+    #----- G E N E R A T O R S -----#
+
+    # Generates a pseudo-guid
+    my $guid = CreateGuid();
+
+    # Generates a random string of 10 alphanumeric characters
+    my $random = RandomString(10);
+
+    # Generates a random number between 2 and 11
+    my $randnum = RandomNumber(10, 2);
+
+    #----- F O R M A T T E R S -----#
+
+    # Removes all white space before and after a string
+    my $trimmed = TrimString("  	trimmed	  ");
+
+    # Formats a phone number: (888) 999-1212
+    my $fphone = FormatPhone("888-999-1212");
+
+    #----- V A L I D A T O R S -----#
+
+    IsGuid('foo');                                  # false
+    IsGuid('09EAB114-C555-0465-6139-664515425218'); # true
+
+    IsEmail('foo');                                 # false
+    IsEmail('user@domain.com');                     # true
+
+    IsBool(1);                                      # true
+    IsBool(0);                                      # true
+    IsBool('x');                                    # false
+
+    IsNumber(1);                                    # true
+    IsNumber("1");                                  # true
+    IsNumber(1.003);                                # true
+    IsNumber(+5.6);                                 # true
+    IsNumber(-22);                                  # true
+    IsNumber('1.z');                                # false
+
+=head1 DESCRIPTION
+
+Create your own numbering systems using any arbitrary set of characters in any order, and convert to and from base 10 numbers!  Convert between two number systems using base 10 as an intermediary!
+
+B<Note:> This module does not convert plain text to a base x number.  If you want to convert plain text, you should first convert the text to a number.  I would suggest using L<perl's native ord function|http://perldoc.perl.org/functions/ord.html> to assist with that.
+
+=head2 Methods
+
+Only public methods are documented.
+
+=over 12
+
+=item C<new(STRING|ARRAY)>
+
+The input array is parsed into an array of L<ascii-printable characters|http://en.wikipedia.org/wiki/ASCII#ASCII_printable_characters> ordered by their first occurrence in the array and used as a numbering system.
+
+    # All three of these are using the same numbering system
+    my $foo = new Common::BaseX('scott offen');
+    my $bar = new Common::BaseX('scott', 'scott', 'offen', 'soften');
+    my $baz = new Common::BaseX('s', 'c', 'o', 't', 'f', 'e', 'n');
+
+While this means that you I<can> pass a value multiple times, it is not recommended, as this will likely end up with results you did not intend.
+
+=item C<ConvertToBase10(STRING)>
+
+Attempts to convert a string of characters to base 10 using the internal numbering system created when the object was initialized.  Any characters not in the number system will be stripped out prior to conversion.
+
+    my $abc = new Common::BaseX('abc');
+    my $val = $abc->ConvertToBase10('abc');
+
+    my $foo = $abc->ConvertToBase10('a9bc'); # Contains a value not in the numbering system
+    my $bar = $abc->ConvertToBase10('1abc'); # Contains a value not in the numbering system
+    my $baz = $abc->ConvertToBase10('abcZ'); # Contains a value not in the numbering system
+
+    print "$val = $foo = $bar = $baz";
+
+    # output
+    # 5 = 5 = 5 = 5
+
+=item C<ConvertFromBase10(INTEGER)>
+
+Attempts to convert a base 10 number to a string of characters using the internal numbering system created when the object was initialized.  Returns a string result.
+
+=back
+
+=head1 TODO
+
+At some point I'd like to implement methods that would convert plain text to/from base x number systems, but I've yet to have a need for it.
+
+=head1 AUTHOR
+
+(c) Copyright 2011-2014 Scott Offen (L<http://www.scottoffen.com/>)
+
+=head1 DEPENDENCIES
+
+L<Common::Logging|https://github.com/scottoffen/Common-Perl/wiki/Common::Logging>
+
+=cut
