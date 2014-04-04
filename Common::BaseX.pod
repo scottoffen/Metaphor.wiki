@@ -8,9 +8,6 @@ Common::BaseX - Allows for integer conversion of arbitrary numbering systems bet
 
     use Common::BaseX;
 
-    my $basen = new Common::BaseX('0123455');
-    # returns undef because of duplicate characters in the input.
-
     my $base17  = new Common::BaseX('0123456789abcdefg');
     my $baseXYZ = new Common::BaseX('x', 'y', 'z');
     my $value   = 101;
@@ -45,23 +42,40 @@ B<Note:> This module does not convert plain text to a base x number.  If you wan
 
 =item C<new(STRING|ARRAY)>
 
-Given a string, the string is parsed into its individual characters for use as a numbering system.  Given an array of characters, the array is used.
+The input array is parsed into an array of L<ascii-printable characters|http://en.wikipedia.org/wiki/ASCII#ASCII_printable_characters> ordered by their first occurrence in the array and used as a numbering system.
+
+    # All three of these are using the same numbering system
+    my $foo = new Common::BaseX('scott offen');
+    my $bar = new Common::BaseX('scott', 'scott', 'offen', 'soften');
+    my $baz = new Common::BaseX('s', 'c', 'o', 't', 'f', 'e', 'n');
+
+While this means that you I<can> pass a value multiple times, it is not recommended, as this will likely end up with results you did not intend.
 
 =item C<ConvertToBase10(STRING)>
 
-Attempts to converts a string of characters to base 10 using the internal numbering system created when the object was initialized.  Returns a numeric result.
+Attempts to convert a string of characters to base 10 using the internal numbering system created when the object was initialized.  Any characters not in the number system will be stripped out prior to conversion.
+
+    my $abc = new Common::BaseX('abc');
+    my $val = $abc->ConvertToBase10('abc');
+
+    my $foo = $abc->ConvertToBase10('a9bc'); # Contains a value not in the numbering system
+    my $bar = $abc->ConvertToBase10('1abc'); # Contains a value not in the numbering system
+    my $baz = $abc->ConvertToBase10('abcZ'); # Contains a value not in the numbering system
+
+    print "$val = $foo = $bar = $baz";
+
+    # output
+    # 5 = 5 = 5 = 5
 
 =item C<ConvertFromBase10(INTEGER)>
 
-Attempts to converts a base 10 number to a string of characters using the internal numbering system created when the object was initialized.  Returns a string result.
+Attempts to convert a base 10 number to a string of characters using the internal numbering system created when the object was initialized.  Returns a string result.
 
 =back
 
 =head1 TODO
 
 At some point I'd like to implement methods that would convert plain text to/from base x number systems, but I've yet to have a need for it.
-
-I need improved error handling for when ConvertToBase10 is passed a character not in it's numbering system.
 
 =head1 AUTHOR
 
