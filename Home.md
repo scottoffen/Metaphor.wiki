@@ -2,7 +2,7 @@ Link to Getting Started Guide
 
 Link to Cookbook
 
-###Module Plain Old Documentation (POD)###
+###Module Documentation (POD)###
 
 You can find the POD for each module below.  Keep in mind that these pages might be more up-to-date than the POD in the modules themselves as I clarify or update them with known issues between releases.
 
