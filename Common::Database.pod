@@ -11,7 +11,7 @@ In config.json:
  {
  	...
  	"database" :
-  {
+ 	{
  		"default" :
  		{
  			"host"     : "host:port",
@@ -35,9 +35,9 @@ In your script:
  	"password" => "cGFzc3dvcmQ="
  });
 
- Common::Database->SetDefault("mydb");
+ Common::Database->SetDefault($id);
 
- # Execute returns 0 on failure, number of rows affeted on success
+ # Execute returns 0 on failure, number of rows affected on success
  Execute("insert into customers (id, fname, lname), (?, ?)", [1, "Bart", "Simpson"]);
 
  # Fetch returns an array of array refs
