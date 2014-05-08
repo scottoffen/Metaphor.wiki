@@ -1,1 +1,55 @@
-Documentation
+=pod
+
+=head1 NAME
+
+Common::Logging - Simple logging API
+
+=head1 SYNOPSIS
+
+In config.json:
+
+ {
+ 	...
+ 	"logging" :
+ 	{
+ 		"dir" : "/path/to/log/dir"
+ 	}
+ }
+
+In your script:
+
+ use Common::Logging; # Exports FATAL ERROR WARN INFO DEBUG TRACE
+
+=head1 DESCRIPTION
+
+Write error logging in your modules without worrying about whether or not logging is even turned on, or where the lines to log should go!  Configure logging only in executeable scripts, turn it on and off as needed, log to whatever level is required.
+
+=head2 Methods
+
+Only public methods are documented.  Use undocumented methods at your own risk.
+
+=head3 Exported Methods
+
+=over 12
+
+=item C<FATAL(MSG)>, C<ERROR(MSG)>, C<WARN(MSG)>, C<INFO(MSG)>, C<DEBUG(MSG)>, C<TRACE(MSG)>
+
+=back
+
+=head3 Other Methods
+
+=over 12
+
+=item C<Method()>
+
+=back
+
+=head1 AUTHOR
+
+(c) Copyright 2011-2014 Scott Offen (L<http://www.scottoffen.com/>)
+
+=head1 DEPENDENCIES
+
+L<Common::Config|https://github.com/scottoffen/common-perl/wiki/Common::Config> and L<Common::Storage|https://github.com/scottoffen/common-perl/wiki/Common::Storage>
+
+=cut
