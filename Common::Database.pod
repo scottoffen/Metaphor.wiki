@@ -91,17 +91,25 @@ Bindings is presumed to be an C<ARRAYREF>.  So, if the second parameters isn't a
  	"password" => "cGFzc3dvcmQ="
  });
 
-If successful, C<$id> should contain the string "mydb".  Pass this value to either C<RemoveConnection()> or C<SetDefault()> to, respectively, remove the connection or set that connection as the default.
+If successful, C<$id> should contain the string "mydb".  You can pass this value to either C<RemoveConnection()> or C<SetDefault()> to, respectively, remove the connection or set that connection as the default.
 
-You can also pass this C<$id> as the last parameter to C<Fetch()> or C<Execute()> to specify that you want to use that connection instead of the default connection.
+You can also pass C<$id> as the last parameter to C<Fetch()> or C<Execute()> to specify that you want to use that connection instead of the default connection.
 
-Both C<salt> and C<id> are optional.  If omitted, an id will be created and returned.
+Both C<salt> and C<id> are optional parameters in the hashref.  If omitted, an id will be created and returned.
 
 =item C<GetLastError()>
 
+Pops the last value from the array of database connection and/or execution errors and returns it.  Each consecutive call will return a different value (or no value, if there are no errors in the array).
+
+Only connection error are automatically logged (via C<Common::Logging->WARN()>).
+
 =item C<RemoveConnection(DB)>
 
+Removes the connection specified by DB.
+
 =item C<SetDefault(DB)>
+
+If DB is an id that refers to a connection configuration, that connection configuration is now the default, and will be used in all calls to C<Fetch()> and C<Execute()> when a DB is not provided.
 
 =back
 
