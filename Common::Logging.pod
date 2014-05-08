@@ -2,7 +2,7 @@
 
 =head1 NAME
 
-Common::Logging - Simple logging API
+Common::Logging - Common logging API
 
 =head1 SYNOPSIS
 
@@ -40,7 +40,17 @@ Only public methods are documented.  Use undocumented methods at your own risk.
 
 =over 12
 
-=item C<Method()>
+=item C<Console([0|1])>, C<ConsoleOn()>, C<ConsoleOff()>
+
+Methods for turning console output on (C<Console(1)>, C<ConsoleOn()>) or off (C<Console(0)>, C<ConsoleOff()>).
+
+When console output is turned on, every message of every level will be sent to <STDOUT> prior to being logged elsewhere.  You do not need to start a log in order to see console output.
+
+=item C<StartLog(HASHREF)>
+
+
+=item C<StopLog(LogId)>
+
 
 =back
 
