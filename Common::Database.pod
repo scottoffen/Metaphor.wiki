@@ -2,14 +2,12 @@
 
 =head1 NAME
 
-Common::Config - Locates and loads a JSON or XML configuration file.
+Common::Database - Simplifies connecting to a database and execution of SQL statements.
 
 =head1 SYNOPSIS
 
-    use Common::Config;
+    use Common::Database;
 
-    my $config1 = GetConfig();
-    my $config2 = LoadConfig("config.xml");
 
 =head1 DESCRIPTION
 
@@ -23,19 +21,9 @@ Only public methods are documented.
 
 =item C<GetConfig([FILENAME])>
 
-FILENAME is optional.  If omitted, it defaults to 'config.json'.  If specified, it can be an absolute path to a file or a path to a file relative to any path in @INC.
-
-If the FILENAME does not exist, then each path in @INC is searched for the FILENAME, and the first one found will be used.
-
-On first call, loads the file into a hashref using either JSON::PP or XML::SIMPLE (based on the extension).  On subsequent calls - even if a parameter is passed - the cached hashref is returned.
 
 =item C<LoadConfig([FILENAME])>
 
-FILENAME is optional.  If omitted, it defaults to 'config.json'.  If specified, it can be an absolute path to a file or a path to a file relative to any path in @INC.
-
-If the FILENAME does not exist, then each path in @INC is searched for the FILENAME, and the first one found will be used.
-
-Returns the file as a hashref using either JSON::PP or XML::SIMPLE (based on the extension). The hashref is not cached, and so will be read from disk each time.
 
 =back
 
@@ -45,7 +33,6 @@ Returns the file as a hashref using either JSON::PP or XML::SIMPLE (based on the
 
 =head1 DEPENDENCIES
 
-L<JSON::PP|http://search.cpan.org/~makamaka/JSON-PP-2.27203/lib/JSON/PP.pm> and
-L<XML::Simple|http://search.cpan.org/~grantm/XML-Simple-2.20/lib/XML/Simple.pm>
+L<Common::Config|https://github.com/scottoffen/common-perl/wiki/Common::Config> and L<Common::Logging|https://github.com/scottoffen/common-perl/wiki/Common::Logging>
 
 =cut
