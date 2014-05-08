@@ -53,7 +53,27 @@ Only public methods are documented.  Use undocumented methods at your own risk.
 
 =item C<FATAL(MSG)>, C<ERROR(MSG)>, C<WARN(MSG)>, C<INFO(MSG)>, C<DEBUG(MSG)>, C<TRACE(MSG)>
 
-Writes MSG out to all logs that accept that level of logging. MSG will remove all CRLFs.  Additional information written includes (in order):
+Writes MSG out to all logs that accept that level of logging.
+
+If a log is set to accept message at a given level, all messages of a lower level will also be logged. Log levels are, in order:
+
+=over 4
+
+=item * FATAL (1)
+
+=item * ERROR (2)
+
+=item * WARN (3)
+
+=item * INFO (4)
+
+=item * DEBUG (5)
+
+=item * TRACE (6)
+
+=back
+
+CLRFs will be removed from MSG.  Additional information written includes (in order):
 
 =over 4
 
