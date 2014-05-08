@@ -16,9 +16,22 @@ In config.json:
  	}
  }
 
+This entry is encouraged, but optional, as you can always override it when starting a logger.
+
 In your script:
 
  use Common::Logging; # Exports FATAL ERROR WARN INFO DEBUG TRACE
+
+ # Turns on console output
+ Common::Logging->ConsoleOn();
+
+ # Start some loggers
+ my $logger1 = Common::Logging->StartLog({ file => "log1.txt", level => "WARN"});
+ my $logger2 = Common::Logging->StartLog({ level => "FATAL"});
+
+ # Logs a warning error message, which will show up in the console
+ # (because it is turned on) and in $logger1, but not $logger2
+ WARN("This is a fatal error");
 
 =head1 DESCRIPTION
 
@@ -64,12 +77,25 @@ Writes MSG out to all logs that accept that level of logging. MSG will remove al
 
 =item C<Console([0|1])>, C<ConsoleOn()>, C<ConsoleOff()>
 
-Methods for turning console output on (C<Console(1)>, C<ConsoleOn()>) or off (C<Console(0)>, C<ConsoleOff()>).
+Methods for turning console output on (C<Console(1)> or C<ConsoleOn()>) or off (C<Console(0)> or C<ConsoleOff()>).
 
 When console output is turned on, every message of every level will be sent to <STDOUT> prior to being logged elsewhere.  You do not need to start a log in order to see console output.
 
 =item C<StartLog(HASHREF)>
 
+Configures a logger using the parameters specified in the C<HASHREF>, returns an id for the specified log (so you can turn it off later).
+
+The C<HASHREF> can contain the following values.  Defaults are specified.
+
+=over 4
+
+=item * file
+
+=item * path
+
+=item * level : Defaults to I<ALL>.  Can be I<FATAL>, I<ERROR>, I<WARN>, I<INFO>, I<DEBUG>, I<TRACE> or I<ALL>.
+
+=back
 
 =item C<StopLog(LogId)>
 
