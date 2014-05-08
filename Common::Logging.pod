@@ -41,7 +41,9 @@ In your script:
 
 =head1 DESCRIPTION
 
-Write error logging in your modules without worrying about whether or not logging is even turned on, or where the lines to log should go!  Configure logging only in executeable scripts, turn it on and off as needed, log to whatever level is required.
+Write error logging in your B<modules> without worrying about whether or not logging is even turned on, or where the lines to log should go!
+
+Configure logging only in B<executeable scripts>, turn it on and off as needed, log to whatever level is required.
 
 =head2 Methods
 
@@ -53,9 +55,7 @@ Only public methods are documented.  Use undocumented methods at your own risk.
 
 =item C<FATAL(MSG)>, C<ERROR(MSG)>, C<WARN(MSG)>, C<INFO(MSG)>, C<DEBUG(MSG)>, C<TRACE(MSG)>
 
-Writes MSG out to all logs that accept that level of logging.
-
-If a log is set to accept message at a given level, all messages of a lower level will also be logged. Log levels are, in order:
+Writes MSG out to all logs that accept that level of logging. If a log is set to accept message at a given level, all messages of a lower level will also be logged. Log levels are, in order:
 
 =over 4
 
@@ -107,7 +107,7 @@ All line breaks (CLRFs) will be removed from MSG. The order of fields written to
 
 =over 12
 
-=item C<Console([0|1])>, C<ConsoleOn()>, C<ConsoleOff()>
+=item C<Console(0|1)>, C<ConsoleOn()>, C<ConsoleOff()>
 
 Methods for turning console output on (C<Console(1)> or C<ConsoleOn()>) or off (C<Console(0)> or C<ConsoleOff()>).
 
