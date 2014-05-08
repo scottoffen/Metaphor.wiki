@@ -23,8 +23,19 @@ Only public methods are documented.
 
 =item C<GetConfig([FILENAME])>
 
+FILENAME is optional.  If omitted, it defaults to 'config.json'.  If specified, it can be an absolute path to a file or a path to a file relative to any path in @INC.
+
+If the FILENAME does not exist, the each path in @INC is searched for the FILENAME, and the first one found will be used.
+
+On first call, loads the file into a hashref using either JSON::PP or XML::SIMPLE (based on the extension).  In subsequent calls - even if a parameter is passed - the cached hashref is returned.
 
 =item C<LoadConfig([FILENAME])>
+
+FILENAME is optional.  If omitted, it defaults to 'config.json'.  If specified, it can be an absolute path to a file or a path to a file relative to any path in @INC.
+
+If the FILENAME does not exist, the each path in @INC is searched for the FILENAME, and the first one found will be used.
+
+Returns the file as a hashref using either JSON::PP or XML::SIMPLE (based on the extension). The hashref is not cached, and so will be read from disk each time.
 
 =back
 
