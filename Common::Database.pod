@@ -2,7 +2,7 @@
 
 =head1 NAME
 
-Common::Database - Simplifies connecting to a database and execution of SQL statements.
+Common::Database - Simplifies connecting to a MySQL database and execution of SQL statements.
 
 =head1 SYNOPSIS
 
@@ -65,17 +65,27 @@ Only public methods are documented.  Use undocumented methods at your own risk.
 
 =item C<Execute(QUERY[, BINDINGS, DB])>
 
-BINDINGS is presumed to be an C<ARRAYREF>.  So, if there is a second parameter, and the second parameters isn't an array ref, the second parameter is assumed to be a database id.
+ # Execute returns 0 on failure, number of rows affected on success
+ Execute("insert into customers (id, fname, lname), (?, ?)", [1, "Bart", "Simpson"]);
 
-Executes the QUERY passed in using the BINDINGS provided use the connection specified by DB.  Returns C<0> on failure, on success it returns the number of rows affected.
+BINDINGS is presumed to be an C<ARRAYREF>.  So, if there is a second parameter, and the second parameters isn't an array ref, the second parameter is assumed to be a database id.  If no DB is specified, the default is used.
+
+Executes the QUERY passed in with the BINDINGS provided using the connection specified by DB.  Returns C<0> on failure, on success it returns the number of rows affected.
 
 Any error produced by the connection and execution of the query can be retrieved via C<GetLastError()>.
 
 =item C<Fetch(QUERY[, BINDINGS, DB])>
 
-BINDINGS is presumed to be an C<ARRAYREF>.  So, if there is a second parameter, and the second parameters isn't an array ref, the second parameter is assumed to be a database id.
+ # Fetch returns an array of array refs
+ my @rows = Fetch("select id, fname, lname from customers");
 
-Returns 
+BINDINGS is presumed to be an C<ARRAYREF>.  So, if there is a second parameter, and the second parameters isn't an array ref, the second parameter is assumed to be a database id.  If no DB is specified, the default is used.
+
+Executes the QUERY passed in with the BINDINGS provided using the connection specified by DB.  Returns the results of the query:
+
+1. If there are multiple rows OR if the return value is expected to be an array, an array (or arrayref) of arrayrefs representing each row is returned.
+
+2. If there is only one value AND the return value is not expected to be an array, only a single arrayref is returned, representing the result.
 
 Any error produced by the connection and execution of the query can be retrieved via C<GetLastError()>.
 
@@ -108,6 +118,12 @@ You can also pass C<$id> as the last parameter to C<Fetch()> or C<Execute()> to 
 Both C<salt> and C<id> are optional parameters in the hashref.  If omitted, an id will be created and returned.
 
 =item C<GetLastError()>
+
+ # Returns the last error and removes it from the array
+ my $error0 = Common::Database->GetLastError();
+
+ # A different error is returned this time!
+ my $error1 = Common::Database->GetLastError();
 
 Pops the last value from the array of database connection and/or execution errors and returns it.  Each consecutive call will return a different value (or no value, if there are no errors in the array).
 
