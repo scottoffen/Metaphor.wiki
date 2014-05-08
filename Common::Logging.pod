@@ -38,21 +38,21 @@ Writes MSG out to all logs that accept that level of logging. MSG will remove al
 
 =over 3
 
-=item Date/Time
+=item 1 Date/Time
 
-=item IP Address (if applicable)
+=item 2 IP Address (if applicable)
 
-=item Process Id
+=item 3 Process Id
 
-=item Script Name
+=item 4 Script Name
 
-=item Package Name
+=item 5 Package Name
 
-=item Subroutine
+=item 6 Subroutine
 
-=item Line Number
+=item 7 Line Number
 
-=item Logging Level
+=item 8 Logging Level
 
 =back
 
