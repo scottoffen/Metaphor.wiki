@@ -81,6 +81,22 @@ Bindings is presumed to be an C<ARRAYREF>.  So, if the second parameters isn't a
 
 =item C<AddConnection(HASHREF)>
 
+ my $id = Common::Database->AddConnection(
+ {
+ 	"id"       => "mydb",
+ 	"salt"     => "sammy",
+ 	"host"     => "localhost",
+ 	"schema"   => "my_schema",
+ 	"username" => "myusername",
+ 	"password" => "cGFzc3dvcmQ="
+ });
+
+If successful, C<$id> should contain the string "mydb".  Pass this value to either C<RemoveConnection()> or C<SetDefault()> to, respectively, remove the connection or set that connection as the default.
+
+You can also pass this C<$id> as the last parameter to C<Fetch()> or C<Execute()> to specify that you want to use that connection instead of the default connection.
+
+Both C<salt> and C<id> are optional.  If omitted, an id will be created and returned.
+
 =item C<GetLastError()>
 
 =item C<RemoveConnection(DB)>
