@@ -38,20 +38,23 @@ You can also add accounts on the fly (salt is optional):
  	"password" => "cGFzc3dvcmQ="
  });
 
-And it will return the id you need to reference this database. If you supplied "id" as a parameter, it returns that id, otherwise it creates one on the fly. If you want to set this database as the default, just pass $id to SetDefault(). You can remove this connection using RemoveConnection().  Be aware the both AddConnection and RemoveConnection don't actually establish a connection, they just manage the credentails needed to create a connection.
+And it will return the id you need to reference this database. If you supplied "id" as a parameter, it returns that id, otherwise it creates one on the fly. If you want to set this database as the default, just pass $id to SetDefault(). You can remove this connection using RemoveConnection().  Be aware the both AddConnection() and RemoveConnection() don't actually establish a connection, they just manage the credentails needed to create a connection.
 
-You execute queries using Execute and Fetch, which are exported by default.
+You execute queries using Execute and Fetch, which are exported by default. If you don't specify a database as the last parameter, it uses the default connection.
 
  # Execute returns 0 on failure, number of rows affeted on success
- Execute("insert into customers (id, fname, lname), (?, ?)", [1, "Bart", "Simpson"]); # uses default connection
+ Execute("insert into customers (id, fname, lname), (?, ?)", [1, "Bart", "Simpson"]);
 
  # Fetch returns an array of array refs
- my @rows = Fetch("select id, fname, lname from customers"); # uses default connection
+ my @rows = Fetch("select id, fname, lname from customers");
 
 All errors encountered are pushed to an internal array.  If your query errors out, you can get the last error:
 
- my $error0 = Common::Database->GetLastError(); # returns the last error and removes it from the array
- my $error1 = Common::Database->GetLastError(); # different error is returned this time!
+ # Returns the last error and removes it from the array
+ my $error0 = Common::Database->GetLastError();
+
+ # A different error is returned this time!
+ my $error1 = Common::Database->GetLastError();
 
 
 =head1 DESCRIPTION
