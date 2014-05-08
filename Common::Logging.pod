@@ -36,7 +36,7 @@ Only public methods are documented.  Use undocumented methods at your own risk.
 
 Writes MSG out to all logs that accept that level of logging. MSG will remove all CRLFs.  Additional information written includes (in order):
 
-=over 4
+=begin text
 
 =item - Date/Time
 
@@ -54,7 +54,7 @@ Writes MSG out to all logs that accept that level of logging. MSG will remove al
 
 =item - Logging Level
 
-=back
+=end text
 
 =back
 
