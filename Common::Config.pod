@@ -45,7 +45,7 @@ Returns the file as a hashref using either JSON::PP or XML::SIMPLE (based on the
 
 =head1 DEPENDENCIES
 
-L<JSON::PP|https://github.com/scottoffen/Common-Perl/wiki/Common::Logging> and
-L<XML::Simple|http://search.cpan.org/~makamaka/JSON-PP-2.27203/lib/JSON/PP.pm>
+L<JSON::PP|http://search.cpan.org/~makamaka/JSON-PP-2.27203/lib/JSON/PP.pm> and
+L<XML::Simple|http://search.cpan.org/~grantm/XML-Simple-2.20/lib/XML/Simple.pm>
 
 =cut
