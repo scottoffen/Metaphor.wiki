@@ -36,18 +36,25 @@ Only public methods are documented.  Use undocumented methods at your own risk.
 
 Writes MSG out to all logs that accept that level of logging. MSG will remove all CRLFs.  Additional information written includes (in order):
 
-=begin text
+=over 4
 
-- Date/Time
-- IP Address (if applicable)
-- Process Id
-- Script Name
-- Package Name
-- Subroutine
-- Line Number
-- Logging Level
+=item * Date/Time
 
-=end text
+=item * IP Address (if applicable)
+
+=item * Process Id
+
+=item * Script Name
+
+=item * Package Name
+
+=item * Subroutine
+
+=item * Line Number
+
+=item * Logging Level
+
+=back
 
 =back
 
