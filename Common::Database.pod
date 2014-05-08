@@ -65,13 +65,23 @@ Only public methods are documented.  Use undocumented methods at your own risk.
 
 =item C<Execute(QUERY[, BINDINGS, DB])>
 
-Bindings is presumed to be an C<ARRAYREF>.  So, if the second parameters isn't an array ref, it assumes it to be a database id.
+BINDINGS is presumed to be an C<ARRAYREF>.  So, if there is a second parameter, and the second parameters isn't an array ref, the second parameter is assumed to be a database id.
+
+Executes the QUERY passed in using the BINDINGS provided use the connection specified by DB.  Returns C<0> on failure, on success it returns the number of rows affected.
+
+Any error produced by the connection and execution of the query can be retrieved via C<GetLastError()>.
 
 =item C<Fetch(QUERY[, BINDINGS, DB])>
 
-Bindings is presumed to be an C<ARRAYREF>.  So, if the second parameters isn't an array ref, it assumes it to be a database id.
+BINDINGS is presumed to be an C<ARRAYREF>.  So, if there is a second parameter, and the second parameters isn't an array ref, the second parameter is assumed to be a database id.
+
+Returns 
+
+Any error produced by the connection and execution of the query can be retrieved via C<GetLastError()>.
 
 =item C<Salt([DB])>
+
+Returns the value of C<salt> for the DB specified.  If no DB is specified, it uses the default.  If no C<salt> value exists, returns undef.
 
 =back
 
@@ -105,7 +115,7 @@ Only connection errors are automatically logged (via C<Common::Logging> using C<
 
 =item C<RemoveConnection(DB)>
 
-Removes the connection specified by DB.
+Removes the connection specified by DB - unless it is the default!
 
 =item C<SetDefault(DB)>
 
