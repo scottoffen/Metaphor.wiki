@@ -101,7 +101,7 @@ Both C<salt> and C<id> are optional parameters in the hashref.  If omitted, an i
 
 Pops the last value from the array of database connection and/or execution errors and returns it.  Each consecutive call will return a different value (or no value, if there are no errors in the array).
 
-Only connection errors are automatically logged (via C<Common::Logging-&gt;WARN()>).
+Only connection errors are automatically logged (via C<Common::Logging> using C<WARN()>).
 
 =item C<RemoveConnection(DB)>
 
