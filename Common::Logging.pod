@@ -31,7 +31,13 @@ In your script:
 
  # Logs a warning error message, which will show up in the console
  # (because it is turned on) and in $logger1, but not $logger2
- WARN("This is a fatal error");
+ WARN("This is a warning");
+
+ # Stops the logger
+ Common::Logging->StopLog($logger1);
+
+ # Logs a warning error message, which will only up in the console
+ WARN("This is another warning"); 
 
 =head1 DESCRIPTION
 
@@ -89,16 +95,19 @@ The C<HASHREF> can contain the following values.  Defaults are specified.
 
 =over 4
 
-=item * file
+=item * file  : The filename for the log. Defaults to the name of the running script + ".txt".  Uses "temp.txt" if the name of the running script cannot be determined.
 
-=item * path
+=item * path  : The path to the directory where the log file should be stored. Defaults to the value specified in your config. If the directory doesn't exists, an attempt will be made to create it.
 
-=item * level : Defaults to I<ALL>.  Can be I<FATAL>, I<ERROR>, I<WARN>, I<INFO>, I<DEBUG>, I<TRACE> or I<ALL>.
+=item * level : Can be I<FATAL>, I<ERROR>, I<WARN>, I<INFO>, I<DEBUG>, I<TRACE> or I<ALL>. Defaults to I<ALL>.
 
 =back
 
 =item C<StopLog(LogId)>
 
+Stops the log specified by LogId.
+
+All logs are closed nicely when script execution is complete, so it is only necessary to do this when you want to turn off a log during execution.
 
 =back
 
