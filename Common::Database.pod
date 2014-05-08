@@ -61,9 +61,7 @@ Only public methods are documented.
 
 =over 12
 
-=item C<Execute(QUERY[, BINDINGS, DB])>
-=item C<Execute(QUERY[, BINDINGs])>
-=item C<Execute(QUERY[, DB])>
+=item C<Execute(QUERY[, BINDINGS, DB])>, C<Execute(QUERY[, BINDINGs])>, C<Execute(QUERY[, DB])>
 
 
 =item C<()>
