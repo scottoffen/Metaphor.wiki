@@ -34,6 +34,17 @@ Only public methods are documented.  Use undocumented methods at your own risk.
 
 =item C<FATAL(MSG)>, C<ERROR(MSG)>, C<WARN(MSG)>, C<INFO(MSG)>, C<DEBUG(MSG)>, C<TRACE(MSG)>
 
+Writes MSG out to all logs that accept that level of logging. MSG will remove all CRLFs.  Additional information written includes (in order):
+
+- Date/Time
+- IP Address (if applicable)
+- Process Id
+- Script Name
+- Package Name
+- Subroutine
+- Line Number
+- Logging Level
+
 =back
 
 =head3 Other Methods
