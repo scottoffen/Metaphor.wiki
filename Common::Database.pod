@@ -1,376 +1,3 @@
-package Common::Database;
-our $VERSION = '0.9';
-
-#########################################||#########################################
-#                                                                                  #
-# Common::Database                                                                 #
-# © Copyright 2011-2014 Scott Offen (http://www.scottoffen.com)                    #
-#                                                                                  #
-#########################################||#########################################
-
-
-#----------------------------------------------------------------------------------#
-# Pragmas and modules to use                                                       #
-#----------------------------------------------------------------------------------#
-	use strict;
-	use warnings;
-	use DBI;
-	use MIME::Base64;
-	use Common::Config;
-	use Common::Logging;
-	use base 'Exporter';
-#----------------------------------------------------------------------------------#
-
-
-#----------------------------------------------------------------------------------#
-# Global Variables                                                                 #
-#----------------------------------------------------------------------------------#
-	our @EXPORT = qw(Fetch Execute Salt);
-	our $CONFIG = GetConfig()->{'database'};
-	our @ERRORS = ();
-	our $DEF    = 'default';
-	our $KEY    = '_DBH';
-	$ENV{$KEY}  = {};
-#----------------------------------------------------------------------------------#
-
-
-#----------------------------------------------------------------------------------#
-# Module Cleanup                                                                   #
-#----------------------------------------------------------------------------------#
-END
-{
-	foreach my $key (keys %{$ENV{$KEY}})
-	{
-		$ENV{$KEY}->{$key}->disconnect();
-	}
-}
-#----------------------------------------------------------------------------------#
-
-
-##############################|     AddConnection     |#############################
-# Public Static                                                                    #
-#----------------------------------------------------------------------------------#
-sub AddConnection
-{
-	my $class  = shift;
-	my $params = ((scalar @_ > 0) & (ref $_[0] eq 'HASH')) ? shift : undef;
-
-	if ($params)
-	{
-		unless (exists $params->{id})
-		{
-			$params->{id} = join("-", (time, $$));
-		}
-
-		if (VerifyDbParams($params->{id}, $params))
-		{
-			$CONFIG->{$params->{id}} = $params;
-		}
-	}
-
-	return $params->{id};
-}
-#########################################||#########################################
-
-
-
-################################|     Connect     |#################################
-# Private                                                                          #
-#----------------------------------------------------------------------------------#
-sub Connect
-{
-	my $database = (scalar @_ > 0) ? shift : $DEF;
-	my $params   = (exists $CONFIG->{$database}) ? $CONFIG->{$database} : (ref $database eq 'HASH') ? $database : undef;
-
-	if (ref $database eq 'HASH')
-	{
-		$database = (exists $params->{id}) ? $params->{id} : join("-", (time, $$));
-	}
-
-	if ($params)
-	{
-		if (VerifyDbParams($database, $params))
-		{
-			#----------------------------------------------------------------------------------#
-			# Connect to the database                                                          #
-			#----------------------------------------------------------------------------------#
-			{
-				my $con = join(":", ("dbi", "mysql", $params->{schema}, $params->{host}));
-				my $dbh = DBI->connect($con, $params->{username}, decode_base64($params->{password}), {RaiseError => 0, PrintError => 0});
-
-				if ($DBI::err)
-				{
-					ERROR("Connection Failure: " . $DBI::err . " : " . $DBI::errstr);
-					ERROR("Connection String: $con");
-				}
-				else
-				{
-					$ENV{$KEY}->{$database} = $dbh;
-					return $dbh;
-				}
-			}
-			#----------------------------------------------------------------------------------#
-		}
-	}
-	else
-	{
-		ERROR("No connection parameters found for $database");
-	}
-
-	ERROR("No connection available for $database");
-
-	return undef;
-}
-#########################################||#########################################
-
-
-
-#################################|     Execute     |################################
-# Exported                                                                         #
-#----------------------------------------------------------------------------------#
-sub Execute
-{
-	my $query    = (scalar @_ > 0) ? shift : undef;
-	my $bindings = ((scalar @_ > 0) && (ref $_[0] eq 'ARRAY')) ? shift : [];
-	my $database = (scalar @_ > 0) ? shift : undef;
-
-	if ($query)
-	{
-		my $dbh = GetConnection($database);
-
-		if ($dbh)
-		{
-			DEBUG("Query    : $query");
-			DEBUG("Bindings : " . join(", ", @$bindings));
-
-			my $sth = $dbh->prepare($query);
-
-			if ($sth)
-			{
-				my $result = $sth->execute(@$bindings);
-
-				if ($result)
-				{
-					return ($result eq '0E0') ? 0 : $result;
-				}
-			}
-
-			if ($dbh->errstr)
-			{
-				my $error = join(':', ($dbh->err, $dbh->errstr));
-				push(@ERRORS, $error);
-				ERROR($error);
-			}
-		}
-		else
-		{
-			WARN("Unable to execute query : ($query), (" . join(", ", @$bindings) . ")");
-		}
-	}
-
-	return 0;
-}
-#########################################||#########################################
-
-
-
-#################################|     Fetch     |##################################
-# Exported                                                                         #
-#----------------------------------------------------------------------------------#
-sub Fetch
-{
-	my $query    = (scalar @_ > 0) ? shift : undef;
-	my $bindings = ((scalar @_ > 0) && (ref $_[0] eq 'ARRAY')) ? shift : [];
-	my $database = (scalar @_ > 0) ? shift : undef;
-
-	if ($query)
-	{
-		my $dbh = GetConnection($database);
-
-		if ($dbh)
-		{
-			DEBUG("Query    : $query");
-			DEBUG("Bindings : " . join(", ", @$bindings));
-
-			my @rows = ();
-			my $sth = $dbh->prepare($query);
-
-			if ($sth)
-			{
-				$sth->execute(@$bindings);
-
-				#--> NOTE: There is a good reason I'm not using fetchrow_arrayref()
-				while (my @row = $sth->fetchrow_array())
-				{
-					my $row = \@row;
-					push(@rows, $row);
-				}
-
-				$sth->finish();
-			}
-
-			if ($dbh->errstr)
-			{
-				my $error = join(':', ($dbh->err, $dbh->errstr));
-				push(@ERRORS, $error);
-				ERROR($error);
-			}
-			else
-			{
-				if ((scalar @rows > 1) || (wantarray))
-				{
-					return @rows;
-				}
-				elsif (scalar @rows == 1)
-				{
-					return $rows[0];
-				}
-			}
-		}
-		else
-		{
-			WARN("Unable to execute query : ($query), (" . join(", ", @$bindings) . ")");
-		}
-	}
-
-	return undef;
-}
-#########################################||#########################################
-
-
-
-#############################|     GetConnection     |##############################
-# Private                                                                          #
-#----------------------------------------------------------------------------------#
-sub GetConnection
-{
-	my $database = ((scalar @_ > 0) && (defined $_[0])) ? shift : $DEF;
-
-	if (exists $ENV{$KEY}->{$database})
-	{
-		return $ENV{$KEY}->{$database};
-	}
-	else
-	{
-		return Connect($database);
-	}
-}
-#########################################||#########################################
-
-
-
-##############################|     GetLastError     |##############################
-# Public Static                                                                    #
-#----------------------------------------------------------------------------------#
-sub GetLastError
-{
-	return pop(@ERRORS);
-}
-#########################################||#########################################
-
-
-
-############################|     RemoveConnection     |############################
-# Public Static                                                                    #
-#----------------------------------------------------------------------------------#
-sub RemoveConnection
-{
-	my $class = shift;
-	my $value = ((scalar @_ > 0) & (defined $_[0])) ? shift : undef;
-
-	if ((defined $value) && ($DEF ne $value) && (exists $CONFIG->{$value}))
-	{
-		delete $CONFIG->{$value};
-		if (exists $ENV{$KEY}->{$value})
-		{
-			close $ENV{$KEY}->{$value};
-			delete $ENV{$KEY}->{$value};
-		}
-	}
-}
-#########################################||#########################################
-
-
-
-##################################|     Salt     |##################################
-# Exported                                                                         #
-#----------------------------------------------------------------------------------#
-sub Salt
-{
-	my $class = shift;
-	my $value = ((scalar @_ > 0) && (defined $_[0])) ? shift : $DEF;
-
-	if ((defined $value) && (defined $CONFIG->{$value}))
-	{
-		return (defined $CONFIG->{$value}->{salt}) ? $CONFIG->{$value}->{salt} : undef;
-	}
-
-	return undef;
-}
-#########################################||#########################################
-
-
-
-###############################|     SetDefault     |###############################
-# Public Static                                                                    #
-#----------------------------------------------------------------------------------#
-sub SetDefault
-{
-	my $class = shift;
-	my $value = ((scalar @_ > 0) && (defined $_[0])) ? shift : undef;
-
-	if ((defined $value) && (exists $CONFIG->{$value}))
-	{
-		$DEF = $value;
-	}
-}
-#########################################||#########################################
-
-
-
-#############################|     VerifyDbParams     |#############################
-# Private                                                                          #
-#----------------------------------------------------------------------------------#
-sub VerifyDbParams
-{
-	my $id     = shift;
-	my $params = shift;
-
-	#----------------------------------------------------------------------------------#
-	# Verify required parameters have been provided                                    #
-	#----------------------------------------------------------------------------------#
-	{
-		my @required = qw(host schema username password);
-		my $missing  = 0;
-		my @missing  = ();
-
-		foreach my $key (@required)
-		{
-			unless ((exists $params->{$key}) && (defined $params->{$key}))
-			{
-				push (@missing, $key);
-				$missing++;
-			}
-		}
-
-		if ($missing > 0)
-		{
-			ERROR("Unable to connect to db $id : missing $missing configuration parameters (" . join(', ', @missing) . ").");
-			return 0;
-		}
-
-		return 1;
-	}
-	#----------------------------------------------------------------------------------#
-}
-#########################################||#########################################
-
-
-
-1;
-
-__END__
-
 =pod
 
 =head1 NAME
@@ -383,48 +10,48 @@ Common::Database - Simplifies connecting to a database and execution of SQL stat
 
 Using Common::Config, have a database section as a root element with the following elements:
 
-	"database" :
-	{
-		"default" :
-		{
-			"host"     : "host:port",
-			"schema"   : "schema-name",
-			"username" : "username",
-			"password" : "cGFzc3dvcmQ=",
-			"salt"     : "salt"
-		}
-	}
+ "database" :
+ {
+ 	"default" :
+ 	{
+ 		"host"     : "host:port",
+ 		"schema"   : "schema-name",
+ 		"username" : "username",
+ 		"password" : "cGFzc3dvcmQ=",
+ 		"salt"     : "salt"
+ 	}
+ }
 
 By having an entry called "default", you won't need to include your credentials in any other files.  The value for "password" should be base64 encoded.
 
 If you don't include a value called default - let's pretend you've called it "mydb" instead - you can set it as the default:
 
-	Common::Database->SetDefault("mydb");
+ Common::Database->SetDefault("mydb");
 
 You can also add accounts on the fly (salt is optional):
 
-	my $id = Common::Database->AddConnection(
-	{
-		"host"   => "localhost",
-		"schema" => "my_schema",
-		username => "myusername",
-		password => "cGFzc3dvcmQ="
-	});
+ my $id = Common::Database->AddConnection(
+ {
+ 	"host"   => "localhost",
+ 	"schema" => "my_schema",
+ 	username => "myusername",
+ 	password => "cGFzc3dvcmQ="
+ });
 
 And it will return the id you need to reference this database.  If you want to set this database as the default, just pass $id to SetDefault().  You can also remove this connection using RemoveConnection().  Be aware the both AddConnection and RemoveConnection don't actually establish a connection, they just manage the credentails needed to create a connection.
 
 You execute queries using Execute and Fetch, which are exported by default.
 
-	# Execute returns 0 on failure, number of rows affeted on success
-	Execute("insert into customers (id, fname, lname), (?, ?)", [1, "Bart", "Simpson"]);
+ # Execute returns 0 on failure, number of rows affeted on success
+ Execute("insert into customers (id, fname, lname), (?, ?)", [1, "Bart", "Simpson"]);
 
-	# Fetch returns 
-	my $
+ # Fetch returns 
+ my $
 
 All errors encountered are pushed to an internal array.  If your query errors out, you can get the last error:
 
-	my $error0 = Common::Database->GetLastError(); # returns the last error and removes it from the array
-	my $error1 = Common::Database->GetLastError(); # different error is returned this time!
+ my $error0 = Common::Database->GetLastError(); # returns the last error and removes it from the array
+ my $error1 = Common::Database->GetLastError(); # different error is returned this time!
 
 
 =head1 DESCRIPTION
