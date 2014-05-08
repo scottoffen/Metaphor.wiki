@@ -73,18 +73,19 @@ Bindings is presumed to be an C<ARRAYREF>.  So, if the second parameters isn't a
 
 =item C<Salt([DB])>
 
-
 =back
 
 =head3 Other Methods
 
 =over 12
 
-=item C<()>
+=item C<AddConnection(HASHREF)>
 
+=item C<GetLastError()>
 
-=item C<()>
+=item C<RemoveConnection(DB)>
 
+=item C<SetDefault(DB)>
 
 =back
 
