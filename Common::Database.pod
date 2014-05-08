@@ -6,29 +6,26 @@ Common::Database - Simplifies connecting to a database and execution of SQL stat
 
 =head1 SYNOPSIS
 
- use Common::Database; # Exports Fetch, Execute and Salt
+In config.json:
 
-Using Common::Config, have a database section as a root element with the following elements:
-
- "database" :
  {
- 	"default" :
- 	{
- 		"host"     : "host:port",
- 		"schema"   : "schema-name",
- 		"username" : "username",
- 		"password" : "cGFzc3dvcmQ=",
- 		"salt"     : "salt"
+ 	...
+ 	"database" :
+  {
+ 		"default" :
+ 		{
+ 			"host"     : "host:port",
+ 			"schema"   : "schema-name",
+ 			"username" : "username",
+ 			"password" : "cGFzc3dvcmQ=",
+ 			"salt"     : "salt"
+ 		}
  	}
  }
 
-By having an entry called "default", you won't need to include your credentials in any other files.  The value for "password" should be base64 encoded.
+In your script:
 
-If you don't include a value called default - let's pretend you've called it "mydb" instead - you can set it as the default:
-
- Common::Database->SetDefault("mydb");
-
-You can also add accounts on the fly (salt is optional):
+ use Common::Database; # Exports Fetch, Execute and Salt
 
  my $id = Common::Database->AddConnection(
  {
@@ -38,9 +35,7 @@ You can also add accounts on the fly (salt is optional):
  	"password" => "cGFzc3dvcmQ="
  });
 
-And it will return the id you need to reference this database. If you supplied "id" as a parameter, it returns that id, otherwise it creates one on the fly. If you want to set this database as the default, just pass $id to SetDefault(). You can remove this connection using RemoveConnection().  Be aware the both AddConnection() and RemoveConnection() don't actually establish a connection, they just manage the credentails needed to create a connection.
-
-You execute queries using Execute and Fetch, which are exported by default. If you don't specify a database as the last parameter, it uses the default connection.
+ Common::Database->SetDefault("mydb");
 
  # Execute returns 0 on failure, number of rows affeted on success
  Execute("insert into customers (id, fname, lname), (?, ?)", [1, "Bart", "Simpson"]);
@@ -48,20 +43,15 @@ You execute queries using Execute and Fetch, which are exported by default. If y
  # Fetch returns an array of array refs
  my @rows = Fetch("select id, fname, lname from customers");
 
-All errors encountered are pushed to an internal array.  If your query errors out, you can get the last error:
-
  # Returns the last error and removes it from the array
  my $error0 = Common::Database->GetLastError();
 
  # A different error is returned this time!
  my $error1 = Common::Database->GetLastError();
 
-
 =head1 DESCRIPTION
 
 Easily connect to a database using values from your configuration file, or provide credentials on-the-fly. Define a default, or connect to and query multiple database simultaneously.
-
-
 
 =head2 Methods
 
