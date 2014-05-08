@@ -71,7 +71,11 @@ If a log is set to accept message at a given level, all messages of a lower leve
 
 =item * TRACE (6)
 
+=item * ALL (7, Default)
+
 =back
+
+So if your logger is configured to WARN, ERROR and FATAL messages are also logged, but not INFO, DEBUG or TRACE.
 
 CLRFs will be removed from MSG.  Additional information written includes (in order):
 
