@@ -87,6 +87,8 @@ Executes the QUERY passed in with the BINDINGS provided using the connection spe
 
 2. If there is only one value AND the return value is not expected to be an array, only a single arrayref is returned, representing the result.
 
+3. If no rows are returned, returns undef.
+
 Any error produced by the connection and execution of the query can be retrieved via C<GetLastError()>.
 
 =item C<Salt([DB])>
