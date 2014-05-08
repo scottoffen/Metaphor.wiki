@@ -53,6 +53,8 @@ In your script:
 
 Easily connect to a database using values from your configuration file, or provide credentials on-the-fly. Define a default, or connect to and query multiple database simultaneously.
 
+Connections are created as needed, so you don't ever need to call any kind of Connect() method.  Created connections are cached, so you won't be reconnecting each time you need to run a query.
+
 =head2 Methods
 
 Only public methods are documented.
@@ -61,10 +63,15 @@ Only public methods are documented.
 
 =over 12
 
-=item C<Execute(QUERY[, BINDINGS, DB])>, C<Execute(QUERY[, BINDINGs])>, C<Execute(QUERY[, DB])>
+=item C<Execute(QUERY[, BINDINGS, DB])>
 
+Bindings is presumed to be an C<ARRAYREF>.  So, if the second parameters isn't an array ref, it assumes it to be a database id.
 
-=item C<()>
+=item C<Fetch(QUERY[, BINDINGS, DB])>
+
+Bindings is presumed to be an C<ARRAYREF>.  So, if the second parameters isn't an array ref, it assumes it to be a database id.
+
+=item C<Salt([DB])>
 
 
 =back
