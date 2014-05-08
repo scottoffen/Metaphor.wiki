@@ -51,13 +51,13 @@ In your script:
 
 =head1 DESCRIPTION
 
-Easily connect to a database using values from your configuration file, or provide credentials on-the-fly. Define a default, or connect to and query multiple database simultaneously.
+Easily connect to a database using values from your configuration file, or provide credentials on-the-fly. Define a default, or connect to and query multiple databases simultaneously.
 
-Connections are created as needed, so you don't ever need to call any kind of Connect() method.  Created connections are cached, so you won't be reconnecting each time you need to run a query.
+Connections are created as needed, so you don't ever need to call any kind of C<Connect()> method.  Created connections are cached, so you won't be reconnecting each time you need to run a query.
 
 =head2 Methods
 
-Only public methods are documented.
+Only public methods are documented.  Use undocumented methods at your own risk.
 
 =head3 Exported Methods
 
@@ -101,7 +101,7 @@ Both C<salt> and C<id> are optional parameters in the hashref.  If omitted, an i
 
 Pops the last value from the array of database connection and/or execution errors and returns it.  Each consecutive call will return a different value (or no value, if there are no errors in the array).
 
-Only connection error are automatically logged (via C<Common::Logging->WARN()>).
+Only connection errors are automatically logged (via C<Common::Logging-&gt;WARN()>).
 
 =item C<RemoveConnection(DB)>
 
