@@ -37,7 +37,7 @@ In your script:
  Common::Logging->StopLog($logger1);
 
  # Logs a warning error message, which will only up in the console
- WARN("This is another warning"); 
+ WARN("This is another warning");
 
 =head1 DESCRIPTION
 
@@ -77,7 +77,7 @@ If a log is set to accept message at a given level, all messages of a lower leve
 
 So if your logger is configured to WARN, ERROR and FATAL messages are also logged, but not INFO, DEBUG or TRACE.
 
-CLRFs will be removed from MSG.  Additional information written includes (in order):
+All line breaks (CLRFs) will be removed from MSG. The order of fields written to the log:
 
 =over 4
 
@@ -96,6 +96,8 @@ CLRFs will be removed from MSG.  Additional information written includes (in ord
 =item * Line Number
 
 =item * Logging Level
+
+=item * MSG
 
 =back
 
