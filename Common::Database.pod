@@ -57,12 +57,28 @@ Easily connect to a database using values from your configuration file, or provi
 
 Only public methods are documented.
 
+=head3 Exported Methods
+
 =over 12
 
-=item C<GetConfig([FILENAME])>
+=item C<Execute(QUERY[, BINDINGS, DB])>
+=item C<Execute(QUERY[, BINDINGs])>
+=item C<Execute(QUERY[, DB])>
 
 
-=item C<LoadConfig([FILENAME])>
+=item C<()>
+
+
+=back
+
+=head3 Other Methods
+
+=over 12
+
+=item C<()>
+
+
+=item C<()>
 
 
 =back
