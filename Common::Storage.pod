@@ -15,32 +15,36 @@ Common::Storage - Common Storage API
  # Exports just GetFileAsBase64
  use Common::Storage ('GetFileAsBase64');
 
- # Create a folder at the path specified
  my $folder = "/some/folder/path";
- if (CreateFolder($folder))
- {
-	# proceed, knowing the folder exists!
- }
+ my $file   = join("/", ($folder, "file.pdf"));
 
- # Delete the folder and everything in it
- unless (DeleteFolder("/some/folder/path"))
+ # Create a folder at the path specified
+ my $folder = CreateFolder($folder);
+ unless ($folder)
  {
-	print "Error deleting folder : $!";
+	print "Error creating folder : $!";
  }
-
- # Download a file to a browser
- DownloadFile("/downloadme.xls", "myexcelfile.xls");
 
  # Get the name of a specific file
- my $filename = GetFileName("path/to/file.pdf");
+ my $filename = GetFileName($file);
  print "$filename";
  > file.pdf
 
- # Get a directory listing
- my $listing = GetListing("path/to/folder");
+ # Get a directory listing as array or arrayref
+ my @listing = GetListing($folder);
+ my $listing = GetListing($folder);
 
  # Get a file as Base64
- my $base64file = GetFileAsBase64("/path/to/file.pdf");
+ my $base64file = GetFileAsBase64($file);
+
+ # Download a file to a browser
+ DownloadFile($file, "myfile.pdf");
+
+ # Delete the folder and everything in it
+ unless (DeleteFolder($folder))
+ {
+	print "Error deleting folder : $!";
+ }
 
 =head1 DESCRIPTION
 
@@ -70,10 +74,10 @@ Only public methods are documented.  Use undocumented methods at your own risk.
 
 If the folder specified by PATH exists, it returns PATH.  If the folder does not exist, it attempts to create (using mask 0777) the folder - and all parent folders as needed - and returns either the path it was able to create or false (0, and sets $! (errno)).
 
- my $folder = "/some/folder/path";
- if (CreateFolder($folder))
+ my $folder = CreateFolder("/some/folder/path");
+ unless ($folder)
  {
-	# proceed, knowing the folder exists!
+	print "Error creating folder : $!";
  }
 
 Be aware, however, that a folders existence does not automatically mean that you can read/write to that folder.
@@ -82,7 +86,7 @@ Be aware, however, that a folders existence does not automatically mean that you
 
 Attempts to delete the folder specified by PATH and all files and folders underneath it. Returns true (1) on success and false (0, and sets $! (errno)) on failure.
 
- unless (DeleteFolder("/some/folder/path"))
+ unless (DeleteFolder($folder))
  {
 	print "Error deleting folder : $!";
  }
@@ -90,14 +94,14 @@ Attempts to delete the folder specified by PATH and all files and folders undern
 =item C<DownloadFile(PATH, FILENAME)>
 
  # Download a file to a browser
- DownloadFile("/downloadme.xls", "myexcelfile.xls");
+ DownloadFile($file, "myfile.pdf");
 
 If a file (not a directory) exists at PATH, prints to <STDOUT>:
 
  Content-Type:application/octet-stream
- Content-Disposition:attachment;filename=myexcelfile.xls
+ Content-Disposition:attachment;filename=myfile.pdf
 
- [contents of downloadme.xls]
+ [contents of file.pdf]
 
 If no file exists at PATH, prints to <STDOUT>:
 
@@ -112,7 +116,7 @@ This is a very simple way to download a file as an attachment in response to the
 Returns the part of the path that follows the last path separation character.  It will auto convert C<\\> to C</> in order to do this.  If the PATH isn't a file, it returns the last folder specified.
 
  # Get the name of a specific file
- my $filename = GetFileName("path/to/file.pdf");
+ my $filename = GetFileName($file);
  print "$filename";
  > file.pdf
 
@@ -121,8 +125,8 @@ Returns the part of the path that follows the last path separation character.  I
 Returns an array or arrayref of all files in the directory specified by PATH.  It ommits any directories, as well as the C<thumbs.db> file.
 
  # Get a directory listing as array or arrayref
- my @listing = GetListing("path/to/folder");
- my $listing = GetListing("path/to/folder");
+ my @listing = GetListing($folder);
+ my $listing = GetListing($folder);
 
 =back
 
