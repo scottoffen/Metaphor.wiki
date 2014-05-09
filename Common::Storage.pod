@@ -70,9 +70,11 @@ If no file exists at PATH, prints to <STDOUT>:
 
 	File $path not found.
 
-This is a very simple way to download a file as an attachment in response to the execution of a script.
+This is a very simple way to download a file as an attachment in response to the execution of a script, and give it any filename you want.
 
 =item C<GetFileName(PATH)>
+
+Returns the part of the path that follows the last path separation character.  It will auto convert C<\\> to C</> in order to do this.  If the PATH isn't a file, it returns the last folder specified.
 
 =item C<GetListing(PATH)>
 
