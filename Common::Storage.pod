@@ -15,6 +15,33 @@ Common::Storage - Common Storage API
  # Exports just GetFileAsBase64
  use Common::Storage ('GetFileAsBase64');
 
+ # Create a folder at the path specified
+ my $folder = CreateFolder("/some/folder/path");
+ unless ($folder =~ /^!/)
+ {
+	# proceed, knowing the folder exists!
+ }
+
+ # Delete the folder and everything in it
+ unless (DeleteFolder("/some/folder/path"))
+ {
+	print "Error deleting folder : $!";
+ }
+
+ # Download a file to a browser
+ DownloadFile("/downloadme.xls", "myexcelfile.xls");
+
+ # Get the name of a specific file
+ my $filename = GetFileName("path/to/file.pdf");
+ print "$filename";
+ > file.pdf
+
+ # Get a directory listing
+ my $listing = GetListing("path/to/folder");
+
+ # Get a file as Base64
+ my $base64file = GetFileAsBase64("/path/to/file.pdf");
+
 =head1 DESCRIPTION
 
 A utility library for managing stored items.  Includes:
@@ -55,14 +82,22 @@ Be aware, however, that a folders existence does not automatically mean that you
 
 Attempts to delete the folder specified by PATH and all files and folders underneath it. Returns true (1) on success and false (0) on failure (and sets $! (errno)).
 
+ unless (DeleteFolder("/some/folder/path"))
+ {
+	print "Error deleting folder : $!";
+ }
+
 =item C<DownloadFile(PATH, FILENAME)>
+
+ # Download a file to a browser
+ DownloadFile("/downloadme.xls", "myexcelfile.xls");
 
 If a file (not a directory) exists at PATH, prints to <STDOUT>:
 
  Content-Type:application/octet-stream
- Content-Disposition:attachment;filename=FILENAME
+ Content-Disposition:attachment;filename=myexcelfile.xls
 
- [contents of file]
+ [contents of downloadme.xls]
 
 If no file exists at PATH, prints to <STDOUT>:
 
@@ -76,9 +111,18 @@ This is a very simple way to download a file as an attachment in response to the
 
 Returns the part of the path that follows the last path separation character.  It will auto convert C<\\> to C</> in order to do this.  If the PATH isn't a file, it returns the last folder specified.
 
+ # Get the name of a specific file
+ my $filename = GetFileName("path/to/file.pdf");
+ print "$filename";
+ > file.pdf
+
 =item C<GetListing(PATH)>
 
-Returns an array of all files in the directory specified by PATH.  It ommits any directories, as well as the C<thumbs.db> file.
+Returns an array or arrayref of all files in the directory specified by PATH.  It ommits any directories, as well as the C<thumbs.db> file.
+
+ # Get a directory listing as array or arrayref
+ my @listing = GetListing("path/to/folder");
+ my $listing = GetListing("path/to/folder");
 
 =back
 
@@ -89,6 +133,9 @@ Returns an array of all files in the directory specified by PATH.  It ommits any
 =item C<GetFileAsBase64(PATH)>
 
 Opens the file located at PATH and returns the Base64 encoded version of it.  Returns C<undef> if there is no file at PATH or if PATH is a directory.
+
+ # Get a file as Base64
+ my $base64file = GetFileAsBase64("/path/to/file.pdf");
 
 =back
 
