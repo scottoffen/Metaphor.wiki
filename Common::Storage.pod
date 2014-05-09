@@ -122,7 +122,7 @@ Returns the part of the path that follows the last path separation character.  I
 
 =item C<GetListing(PATH)>
 
-Returns an array or arrayref of all files in the directory specified by PATH.  It ommits any directories, as well as the C<thumbs.db> file.
+Returns an array or arrayref of all files in the directory specified by PATH.  It omits any directories, as well as the C<thumbs.db> file.
 
  # Get a directory listing as array or arrayref
  my @listing = GetListing($folder);
@@ -145,7 +145,7 @@ Opens the file located at PATH and returns the Base64 encoded version of it.  Re
 
 =head1 TODO
 
-I might consider rewritting C<CreateFolder> and C<DeleteFolder> using C<File::Path> someday in the distand future, but this method has been working good for me since long before that module was available to me.
+I might consider rewriting C<CreateFolder> and C<DeleteFolder> using C<File::Path> someday in the distant future, but this method has been working good for me since long before that module was available to me.
 
 =head1 AUTHOR
 
