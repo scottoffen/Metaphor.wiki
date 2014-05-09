@@ -6,9 +6,14 @@ Common::Storage - Common Storage API
 
 =head1 SYNOPSIS
 
- use Common::Storage; # Exports CreateFolder DeleteFolder DownloadFile GetFileName GetListing
- use Common::Storage (':all'); # Additionally exports GetFileAsBase64
- use Common::Storage ('GetFileAsBase64'); # Exports just GetFileAsBase64
+ # Exports CreateFolder DeleteFolder DownloadFile GetFileName GetListing
+ use Common::Storage;
+
+ # Additionally exports GetFileAsBase64
+ use Common::Storage (':all');
+
+ # Exports just GetFileAsBase64
+ use Common::Storage ('GetFileAsBase64');
 
 =head1 DESCRIPTION
 
