@@ -1,1 +1,57 @@
-Documentation
+=pod
+
+=head1 NAME
+
+Common::Storage - Common Storage API
+
+=head1 SYNOPSIS
+
+ use Common::Storage; # Exports CreateFolder DeleteFolder DownloadFile GetFileName GetListing
+ use Common::Storage (':all'); # Additionally exports GetFileAsBase64
+ use Common::Storage ('GetFileAsBase64'); # Exports just GetFileAsBase64
+
+=head1 DESCRIPTION
+
+A utility library for managing stored items.  Includes:
+
+=over 4
+
+=item * Creating and Deleting folders and folders structures
+
+=item * Sending files to a browser for download (not rendering)
+
+=item * Getting a directory listing or a file name based on a path
+
+=item * Base64 encoding a file from a string path
+
+=back
+
+=head2 Methods
+
+Only public methods are documented.  Use undocumented methods at your own risk.
+
+=head3 Exported Methods
+
+=over 12
+
+=item C<CreateDirectory(PATH)>
+
+=back
+
+=head3 Export OK Methods
+
+=over 12
+
+=item C<GetFileAsBase64()>
+
+=back
+
+=head1 AUTHOR
+
+(c) Copyright 2011-2014 Scott Offen (L<http://www.scottoffen.com/>)
+
+=head1 DEPENDENCIES
+
+L<MIME::Base64|http://search.cpan.org/~gaas/MIME-Base64-3.14/Base64.pm> and L<Fcntl|http://search.cpan.org/~rjbs/perl-5.18.2/ext/Fcntl/Fcntl.pm>
+
+=cut
