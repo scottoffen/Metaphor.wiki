@@ -16,8 +16,8 @@ Common::Storage - Common Storage API
  use Common::Storage ('GetFileAsBase64');
 
  # Create a folder at the path specified
- my $folder = CreateFolder("/some/folder/path");
- unless ($folder =~ /^!/)
+ my $folder = "/some/folder/path";
+ if (CreateFolder($folder))
  {
 	# proceed, knowing the folder exists!
  }
@@ -68,10 +68,10 @@ Only public methods are documented.  Use undocumented methods at your own risk.
 
 =item C<CreateFolder(PATH)>
 
-If the folder specified by PATH exists, it returns PATH.  If the folder does not exist, it attempts to create the folder - and all parent folders as needed - and returns either the path it was able to create or the error it received in the attempt.
+If the folder specified by PATH exists, it returns PATH.  If the folder does not exist, it attempts to create (using mask 0777) the folder - and all parent folders as needed - and returns either the path it was able to create or false (0, and sets $! (errno)).
 
- my $folder = CreateFolder("/some/folder/path");
- unless ($folder =~ /^!/)
+ my $folder = "/some/folder/path";
+ if (CreateFolder($folder))
  {
 	# proceed, knowing the folder exists!
  }
@@ -80,7 +80,7 @@ Be aware, however, that a folders existence does not automatically mean that you
 
 =item C<DeleteFolder(PATH)>
 
-Attempts to delete the folder specified by PATH and all files and folders underneath it. Returns true (1) on success and false (0) on failure (and sets $! (errno)).
+Attempts to delete the folder specified by PATH and all files and folders underneath it. Returns true (1) on success and false (0, and sets $! (errno)) on failure.
 
  unless (DeleteFolder("/some/folder/path"))
  {
