@@ -72,9 +72,9 @@ Only public methods are documented.  Use undocumented methods at your own risk.
 
 =item C<CreateFolder(PATH)>
 
-If the folder specified by PATH exists, it returns PATH.  If the folder does not exist, it attempts to create (using mask 0777) the folder - and all parent folders as needed - and returns either the path it was able to create or false (0, and sets $! (errno)).
+If the folder specified by PATH exists, it returns PATH.  If the folder does not exist, it attempts to create (using mask 0777) the folder - and all parent folders as needed - and returns either the path it was able to create on success or false (0, and sets $! (errno)) on failure.
 
- my $folder = CreateFolder("/some/folder/path");
+ my $folder = CreateFolder($folder);
  unless ($folder)
  {
 	print "Error creating folder : $!";
@@ -107,13 +107,13 @@ If no file exists at PATH, prints to <STDOUT>:
 
  Content-type: text/html
 
- File $path not found.
+ File $file not found.
 
 This is a very simple way to download a file as an attachment in response to the execution of a script, and give it any filename you want.
 
 =item C<GetFileName(PATH)>
 
-Returns the part of the path that follows the last path separation character.  It will auto convert C<\\> to C</> in order to do this.  If the PATH isn't a file, it returns the last folder specified.
+Returns the part of the path that follows the last path separation character.  It will auto convert C<\\> to C</> in order to do this, but still works on both *NIX and Windows platforms.  If the PATH isn't a file, it returns the last folder specified.
 
  # Get the name of a specific file
  my $filename = GetFileName($file);
@@ -145,7 +145,7 @@ Opens the file located at PATH and returns the Base64 encoded version of it.  Re
 
 =head1 TODO
 
-I might consider rewriting C<CreateFolder> and C<DeleteFolder> using C<File::Path> someday in the distant future, but this method has been working good for me since long before that module was available to me.
+I might consider rewriting C<CreateFolder> and C<DeleteFolder> using C<File::Path> someday in the distant future, but this method has been working perfectly since long before that module was available to me, so I'm in no hurry to do so.
 
 =head1 AUTHOR
 
