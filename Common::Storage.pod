@@ -66,9 +66,9 @@ If a file (not a directory) exists at PATH, prints to <STDOUT>:
 
 If no file exists at PATH, prints to <STDOUT>:
 
-	Content-type: text/html
+ Content-type: text/html
 
-	File $path not found.
+ File $path not found.
 
 This is a very simple way to download a file as an attachment in response to the execution of a script, and give it any filename you want.
 
@@ -78,13 +78,17 @@ Returns the part of the path that follows the last path separation character.  I
 
 =item C<GetListing(PATH)>
 
+Returns an array of all files in the directory specified by PATH.  It ommits any directories, as well as the C<thumbs.db> file.
+
 =back
 
 =head3 Export OK Methods
 
 =over 12
 
-=item C<GetFileAsBase64()>
+=item C<GetFileAsBase64(PATH)>
+
+Opens the file located at PATH and returns the Base64 encoded version of it.  Returns C<undef> if there is no file at PATH or if PATH is a directory.
 
 =back
 
