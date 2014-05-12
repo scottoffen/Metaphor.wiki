@@ -6,7 +6,7 @@ Common::Util - All kinds of fun little utility methods that get used all the fre
 
 =head1 SYNOPSIS
 
-    use Common::Util; # All of the methods below are exported by default
+    use Common::Util; # Exports all methods by default except Declassify
 
     use Common::Util(':generators'); # Only exports generators
     use Common::Util(':formatters'); # Only exports formatters
@@ -83,6 +83,24 @@ Common::Util - All kinds of fun little utility methods that get used all the fre
     CompareString('adam', 'beth');                  # -1
     CompareString('beth', 'adam');                  # 1
     CompareString('adam', 'adam');                  # 0
+
+
+    use Common::Util('Declassify');
+
+    sub SomeExportedMethod1
+    {
+        # if this method was called via a package or object
+        # this removes that reference from the argument list
+        my @args = Declassify(\@_);
+    }
+
+    sub SomeExportedMethod2
+    {
+        # if this method was called via a package or object
+        # this removes that reference from the argument list
+        # unless it isa->('Foo::Bar')
+        my @args = Declassify(\@_, 'Foo::Bar');
+    }
 
 =head1 DESCRIPTION
 
@@ -161,7 +179,7 @@ Returns the value after removing extra leading and trailing whitespace.
 
 =head1 TODO
 
-Implement the L<Luhn algorithm|http://en.wikipedia.org/wiki/Luhn_algorithm> in IsCreditCard method. 
+Implement the L<Luhn algorithm|http://en.wikipedia.org/wiki/Luhn_algorithm> in IsCreditCard method.
 
 =head1 AUTHOR
 
