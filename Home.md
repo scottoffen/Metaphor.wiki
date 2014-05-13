@@ -1,6 +1,5 @@
-Link to Getting Started Guide
-
-Link to Cookbook
+###Getting Started###
+If you want to hit the ground running, try our [Getting Started Guide](https://github.com/scottoffen/common-perl/wiki/Getting-Started).
 
 ###Module Documentation (POD)###
 
