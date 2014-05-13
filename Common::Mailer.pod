@@ -148,6 +148,15 @@ In your script:
      }
  });
 
+
+ # Send an SMS-via-email.  From and to follow the same conventions as with SendEmail.
+ SendText(
+ {
+	"from" => "user1",
+	"to"   => { "5555550123@tmomail.net" => "Fake T-Mobile User" },
+	"text" => "Limit your text to 160 latin or 70 non-latin characters, please."
+ });
+
 =head1 DESCRIPTION
 
 One-liners to easily send plain-text, alt-text and multi-part (attachments) emails.
@@ -162,7 +171,54 @@ Only public methods are documented.  Use undocumented methods at your own risk.
 
 =item C<SendEmail(HASHREF)>
 
+Send an email to a preconfigured account - either from the config file or one you added - or an ah-hoc account.  Supports multiple recipients (including cc and bcc) and alternative (html) and multi-part (attachments) formats.
+
+ my $result = SendEmail(
+ {
+     # Matches an existing labeled account
+     "from" => "user1",
+
+     # Matches an existing mailing list
+     "to"   => "allusers",
+
+     # Recipients can also be provided as a hashref
+     # with the email address as the key...
+     "cc"   => { "someuser@domain.com" => "Some Other User" },
+
+     # ...or with the recipeint name as the key.  Either way,
+     # a given email address can only occur once per recipient field.
+     "bcc"  => { "Switch It Up" => "switch@domain.com" },
+
+     # Optional, defaults to [no subject]
+     "subject" => "Email Subject",
+
+     # The data to be sent in the email, all parts are optional
+     "data" =>
+     {
+         "text"  => "the plain text part of the email",
+         "html"  => "<b>The html part of the email</b>",
+         "files" =>
+         [
+             an array of files (base64 encoded) or file paths to attach
+         ]
+     }
+
+     # Optional email headers to include
+     headers =>
+     {
+         "header" => "header value"
+     }
+ });
+
 =item C<SendText(HASHREF)>
+
+ # Send an SMS-via-email.  From and to follow the same conventions as with SendEmail.
+ SendText(
+ {
+	"from" => "user1",
+	"to"   => { "5555550123@tmomail.net" => "Fake T-Mobile User" },
+	"text" => "Limit your text to 160 latin or 70 non-latin characters, please."
+ });
 
 =back
 
@@ -171,6 +227,20 @@ Only public methods are documented.  Use undocumented methods at your own risk.
 =over 4
 
 =item C<AddAccount(HASHREF)>
+
+Add accounts to send from or update an account already added (via config.json or otherwise).
+
+ my $label = Common::Mailer->AddAccount(
+ {
+     "label"    => "different",
+     "mailhost" => "mail.domain.com",
+     "name"     => "Different Person",
+     "address"  => "different.alias@domain.com",
+     "username" => "different.user@domain.com",
+     "password" => "password"
+ });
+
+The field C<label> may be omitted, and the password should not be encoded.  The password will be encoded when stored in memory, and is expected to be encoded if saved in the config file.
 
 =back
 
