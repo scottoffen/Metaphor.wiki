@@ -36,13 +36,13 @@ In config.json:
     }
 }
 
-This entry is encouraged, but optional, as you can always configure mailer accounts on-the-fly.
+This entry is encouraged, but optional, as you can always configure mailer accounts on-the-fly (but not lists). Note that passwords in the config file are expected to be L<base64-encoded|http://perldoc.perl.org/MIME/Base64.html>.
 
 In your script:
 
  use Common::Mailer;
 
- # Send using values from config.json
+ # Send an email using values from the above config.json
  my $result = SendEmail(
  {
      # Matches an existing labeled account
@@ -69,7 +69,7 @@ In your script:
          "html"  => "<b>The html part of the email</b>",
          "files" =>
          [
-	         an array of files (base64 encoded) or file paths to attach
+             an array of files (base64 encoded) or file paths to attach
          ]
      }
 
@@ -77,6 +77,55 @@ In your script:
      headers =>
      {
          "header" => "header value"
+     }
+ });
+
+
+ # Add an account to send an email from
+ my $label = Common::Mailer->AddAccount(
+ {
+     # If no label is provided, the username is used as the label
+     "label"    => "different",
+
+     # The mailhost to send the email through, include port as needed
+     "mailhost" => "mail.domain.com",
+
+     # The senders name to be displayed
+     "name"     => "Different Person",
+
+     # The senders 'from' email account
+     "address"  => "different.alias@domain.com",
+
+     # The username of the account to send the email from
+     # (May be different from the address, depending on your mail system)
+     "username" => "different.user@domain.com",
+
+     # The password for the account to send the email from
+     "password" => "password"
+ });
+
+
+ # Send an email from the new account
+ SendEmail(
+ {
+     "from"    => "different",
+     "to"      => { "jdoe@domain.com" => "John Doe" },
+     "subject" => "Short Email",
+     "data" =>
+     {
+         "text"  => "This is a short email.",
+     }
+ });
+
+
+ # Send an email from the default account
+ SendEmail(
+ {
+     "to"      => { "jdoe@domain.com" => "John Doe" },
+     "subject" => "Longer Email",
+     "data" =>
+     {
+         "text"  => "This is a longer email, but still kinda short.",
      }
  });
 
