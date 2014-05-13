@@ -2,7 +2,7 @@
 
 =head1 NAME
 
-Common::Mailer - Simple module for sending email and SMS-via-email wraping Net::SMTP
+Common::Mailer - Simple module for sending email and SMS-via-email (wraps Net::SMTP)
 
 =head1 SYNOPSIS
 
@@ -41,16 +41,6 @@ Only public methods are documented.  Use undocumented methods at your own risk.
 
 =over 1
 
-=item * L<Net::SMTP|http://perldoc.perl.org/Net/SMTP.html>
-
-=item * L<MIME::Base64|http://perldoc.perl.org/MIME/Base64.html>
-
-=item * L<Encode|http://perldoc.perl.org/Encode.html>
-
-=item * L<Mail::RFC822::Address|https://github.com/scottoffen/common-perl/blob/master/Mail/RFC822/Address.pm>
-
-=item * L<Time::Local|http://perldoc.perl.org/Time/Local.html>
-
 =item * L<Common::Config|https://github.com/scottoffen/common-perl/wiki/Common::Config>
 
 =item * L<Common::Logging|https://github.com/scottoffen/common-perl/wiki/Common::Logging>
@@ -58,6 +48,16 @@ Only public methods are documented.  Use undocumented methods at your own risk.
 =item * L<Common::Storage|https://github.com/scottoffen/common-perl/wiki/Common::Storage>
 
 =item * L<Common::Util|https://github.com/scottoffen/common-perl/wiki/Common::Util>
+
+=item * L<Encode|http://perldoc.perl.org/Encode.html>
+
+=item * L<Mail::RFC822::Address|https://github.com/scottoffen/common-perl/blob/master/Mail/RFC822/Address.pm>
+
+=item * L<MIME::Base64|http://perldoc.perl.org/MIME/Base64.html>
+
+=item * L<Net::SMTP|http://perldoc.perl.org/Net/SMTP.html>
+
+=item * L<Time::Local|http://perldoc.perl.org/Time/Local.html>
 
 =back
 
