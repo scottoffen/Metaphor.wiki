@@ -247,7 +247,9 @@ Add accounts to send from or update an account already added (via the config fil
      "password" => "password"
  });
 
-The field C<label> may be omitted, and the password should not be encoded.  The password will be encoded when stored in memory, and is expected to be encoded if saved in the config file.
+If the C<label> field is omitted, the username is used as the label.  The password should not be encoded, however the password will be encoded when stored in memory, and is expected to be encoded if saved in the config file.
+
+When calling C<SendEmail> with an ad-hoc account, the account is added behind the scenes using C<AddAccount>. Hence, if a label is provided on the call to C<SendEmail>, then the label can be reused in subsequent call.  However, if you are going to do this, you might as well just use C<AddAccount> in the first place.
 
 =back
 
