@@ -19,7 +19,7 @@ Common::Simplify - An L<abstract|http://en.wikipedia.org/wiki/Abstract_type> cla
 
 C<Simplify> contains a helper method (of the same name) for data serialization. It requires no parameters, but any parameters passed are added to the C<Fields> list described below.
 
-The package that inherits from C<Simplify> should (but is not required to) implement an attribute named C<Fields> that is a hashref (prefered, but could also be an arrayref). Each element in the arrayref (or key in the hashref) should represent a method that returns a value U<or> another attribute.
+The package that inherits from C<Simplify> should (but is not required to) implement an attribute named C<Fields> that is a hashref (prefered, but could also be an arrayref). Each key in the hashref (or element in the arrayref) should represent either a method that returns a value or another attribute.
 
 The intent of C<Simplify> is to easily add a measure of control to the data serialization process.  It is not intended to do any deserialization.
 
