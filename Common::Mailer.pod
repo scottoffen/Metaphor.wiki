@@ -123,14 +123,14 @@ In your script:
  # Send an email from an on-the-fly account
  SendEmail(
  {
- 	 "from"    =>
- 	 {
+     "from"    =>
+     {
          "mailhost" => "mail.domain.com",
          "name"     => "Adhoc Person",
          "address"  => "adhoc@domain.com",
          "username" => "adhoc@domain.com",
          "password" => "password"
- 	 },
+     },
      "to"      => { "jdoe@domain.com" => "John Doe" },
      "subject" => "Longer Email",
      "text"    => "This is a longer email, but still kinda short."
