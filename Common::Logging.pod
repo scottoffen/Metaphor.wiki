@@ -2,48 +2,155 @@
 
 =head1 NAME
 
-Common::Logging - Common logging API
+Common::Mailer - Simple module for sending email and SMS-via-email (wraps Net::SMTP)
 
 =head1 SYNOPSIS
 
-In config.json:
+In L<config.json|https://github.com/scottoffen/common-perl/wiki/Common::Config>:
 
  {
- 	...
- 	"logging" :
- 	{
- 		"dir" : "/path/to/log/dir"
- 	}
- }
+     ...
+     "mailer" :
+     {
+         "accounts" :
+         {
+             "default" : "user1",
+             "user1"   :
+             {
+                 "mailhost" : "mail.domain.com",
+                 "name"     : "Fake Person",
+                 "address"  : "alias@domain.com",
+                 "username" : "user@domain.com",
+                 "password" : "cGFzc3dvcmQ="
+             }
+         },
 
-This entry is encouraged, but optional, as you can always override it when starting a logger.
+        "lists" :
+        {
+            "allusers" :
+            {
+                "user1@domain.com" : "Fake User1",
+                "user2@domain.com" : "Fake User2"
+            }
+        }
+    }
+}
+
+This entry is encouraged, but optional, as you can always configure mailer accounts on-the-fly (but not lists). Note that passwords in the config file are expected to be L<base64-encoded|http://perldoc.perl.org/MIME/Base64.html>.
 
 In your script:
 
- use Common::Logging; # Exports FATAL ERROR WARN INFO DEBUG TRACE
+ use Common::Mailer;
 
- # Turns on console output
- Common::Logging->ConsoleOn();
+ # Send an email using values from the above config.json
+ my $result = SendEmail(
+ {
+     # Matches an existing labeled account
+     "from" => "user1",
 
- # Start some loggers
- my $logger1 = Common::Logging->StartLog({ file => "log1.txt", level => "WARN"});
- my $logger2 = Common::Logging->StartLog({ level => "FATAL"});
+     # Matches an existing mailing list
+     "to"   => "allusers",
 
- # Logs a warning error message, which will show up in the console
- # (because it is turned on) and in $logger1, but not $logger2
- WARN("This is a warning");
+     # Recipients can also be provided as a hashref
+     # with the email address as the key...
+     "cc"   => { "someuser@domain.com" => "Some Other User" },
 
- # Stops the logger
- Common::Logging->StopLog($logger1);
+     # ...or with the recipeint name as the key.  Either way,
+     # a given email address can only occur once per recipient field.
+     "bcc"  => { "Switch It Up" => "switch@domain.com" },
 
- # Logs a warning error message, which will only up in the console
- WARN("This is another warning");
+     # Optional, defaults to [no subject]
+     "subject" => "Email Subject",
+
+     # The data to be sent in the email, all parts are optional
+     "data" =>
+     {
+         "text"  => "the plain text part of the email",
+         "html"  => "<b>The html part of the email</b>",
+         "files" =>
+         [
+             an array of files (base64 encoded) or file paths to attach
+         ]
+     }
+
+     # Optional email headers to include
+     headers =>
+     {
+         "header" => "header value"
+     }
+ });
+
+
+ # Add an account to send an email from
+ my $label = Common::Mailer->AddAccount(
+ {
+     # If no label is provided, the username is used as the label
+     "label"    => "different",
+
+     # The mailhost to send the email through, include port as needed
+     "mailhost" => "mail.domain.com",
+
+     # The senders name to be displayed
+     "name"     => "Different Person",
+
+     # The senders 'from' email account
+     "address"  => "different.alias@domain.com",
+
+     # The username of the account to send the email from
+     # (May be different from the address, depending on your mail system)
+     "username" => "different.user@domain.com",
+
+     # The password for the account to send the email from
+     "password" => "password"
+ });
+
+
+ # Send an email from the new account
+ SendEmail(
+ {
+     "from"    => "different",
+     "to"      => { "jdoe@domain.com" => "John Doe" },
+     "subject" => "Short Email",
+     "data"    =>
+     {
+         "text" => "This is a short email."
+     }
+ });
+
+ # Send an email from an on-the-fly account
+ SendEmail(
+ {
+ 	 "from"    =>
+ 	 {
+         "mailhost" => "mail.domain.com",
+         "name"     => "Adhoc Person",
+         "address"  => "adhoc@domain.com",
+         "username" => "adhoc@domain.com",
+         "password" => "password"
+ 	 },
+     "to"      => { "jdoe@domain.com" => "John Doe" },
+     "subject" => "Longer Email",
+     "data" =>
+     {
+         "text"  => "This is a longer email, but still kinda short.",
+     }
+ });
+
+
+ # Send an email from the default account
+ SendEmail(
+ {
+     "to"      => { "jdoe@domain.com" => "John Doe" },
+     "subject" => "Longest Email",
+     "data" =>
+     {
+         "text"  => "This is a very long email, because I'm not a huge talker.",
+     }
+ });
 
 =head1 DESCRIPTION
 
-Write error logging in your B<modules> without worrying about whether or not logging is even turned on, or where the lines to log should go!
-
-Configure logging only in B<executeable scripts>, turn it on and off as needed, log to whatever level is required.
+One-liners to easily send plain-text, alt-text and multi-part (attachments) emails.
 
 =head2 Methods
 
@@ -51,89 +158,19 @@ Only public methods are documented.  Use undocumented methods at your own risk.
 
 =head3 Exported Methods
 
-=over 12
-
-=item C<FATAL(MSG)>, C<ERROR(MSG)>, C<WARN(MSG)>, C<INFO(MSG)>, C<DEBUG(MSG)>, C<TRACE(MSG)>
-
-Writes MSG out to all logs that accept that level of logging. If a log is set to accept message at a given level, all messages of a lower level will also be logged. Log levels are, in order:
-
 =over 4
 
-=item * FATAL (1)
+=item C<SendEmail(HASHREF)>
 
-=item * ERROR (2)
-
-=item * WARN (3)
-
-=item * INFO (4)
-
-=item * DEBUG (5)
-
-=item * TRACE (6)
-
-=item * ALL (7, Default)
-
-=back
-
-So if your logger is configured to WARN, ERROR and FATAL messages are also logged, but not INFO, DEBUG or TRACE.
-
-All line breaks (CLRFs) will be removed from MSG. The order of fields written to the log:
-
-=over 4
-
-=item * Date/Time
-
-=item * IP Address (if applicable)
-
-=item * Process Id
-
-=item * Script Name
-
-=item * Package Name
-
-=item * Subroutine
-
-=item * Line Number
-
-=item * Logging Level
-
-=item * MSG
-
-=back
+=item C<SendText(HASHREF)>
 
 =back
 
 =head3 Other Methods
 
-=over 12
-
-=item C<Console(0|1)>, C<ConsoleOn()>, C<ConsoleOff()>
-
-Methods for turning console output on (C<Console(1)> or C<ConsoleOn()>) or off (C<Console(0)> or C<ConsoleOff()>).
-
-When console output is turned on, every message of every level will be sent to <STDOUT> prior to being logged elsewhere.  You do not need to start a log in order to see console output.
-
-=item C<StartLog(HASHREF)>
-
-Configures a logger using the parameters specified in the C<HASHREF>, returns an id for the specified log (so you can turn it off later).
-
-The C<HASHREF> can contain the following values.  Defaults are specified.
-
 =over 4
 
-=item * file  : The filename for the log. Defaults to the name of the running script + ".txt".  Uses "temp.txt" if the name of the running script cannot be determined.
-
-=item * path  : The path to the directory where the log file should be stored. Defaults to the value specified in your config. If the directory doesn't exists, an attempt will be made to create it.
-
-=item * level : Can be I<FATAL>, I<ERROR>, I<WARN>, I<INFO>, I<DEBUG>, I<TRACE> or I<ALL>. Defaults to I<ALL>.
-
-=back
-
-=item C<StopLog(LogId)>
-
-Stops the log specified by LogId.
-
-All logs are closed nicely when script execution is complete, so it is only necessary to do this when you want to turn off a log during execution.
+=item C<AddAccount(HASHREF)>
 
 =back
 
@@ -143,6 +180,26 @@ All logs are closed nicely when script execution is complete, so it is only nece
 
 =head1 DEPENDENCIES
 
-L<Common::Config|https://github.com/scottoffen/common-perl/wiki/Common::Config> and L<Common::Storage|https://github.com/scottoffen/common-perl/wiki/Common::Storage>
+=over 1
+
+=item * L<Common::Config|https://github.com/scottoffen/common-perl/wiki/Common::Config>
+
+=item * L<Common::Logging|https://github.com/scottoffen/common-perl/wiki/Common::Logging>
+
+=item * L<Common::Storage|https://github.com/scottoffen/common-perl/wiki/Common::Storage>
+
+=item * L<Common::Util|https://github.com/scottoffen/common-perl/wiki/Common::Util>
+
+=item * L<Encode|http://perldoc.perl.org/Encode.html>
+
+=item * L<Mail::RFC822::Address|https://github.com/scottoffen/common-perl/blob/master/Mail/RFC822/Address.pm>
+
+=item * L<MIME::Base64|http://perldoc.perl.org/MIME/Base64.html>
+
+=item * L<Net::SMTP|http://perldoc.perl.org/Net/SMTP.html>
+
+=item * L<Time::Local|http://perldoc.perl.org/Time/Local.html>
+
+=back
 
 =cut
