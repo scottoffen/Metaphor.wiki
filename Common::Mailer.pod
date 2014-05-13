@@ -168,7 +168,7 @@ Only public methods are documented.  Use undocumented methods at your own risk.
 
 =item C<SendEmail(HASHREF)>
 
-Send an email to a preconfigured account - either from the config file or one you added - or an ah-hoc account.  Supports multiple recipients (including cc and bcc) and alternative (html) and multi-part (attachments) formats.
+Send an email to a preconfigured account - either from the config file or one you added - or an ah-hoc account.  Supports multiple recipients (including cc and bcc) and alternative (html) and multi-part (attachments) formats. Returns true (1) on success, undef on failure.
 
  my $result = SendEmail(
  {
@@ -213,21 +213,19 @@ Send an email to a preconfigured account - either from the config file or one yo
      }
  });
 
-Returns true (1) on success, undef on failure.
-
-Files are expected to be stored on disk before sending, but can be deleted immediately afterwards.
+Files to be attached are expected to be stored on disk before sending, but can be deleted immediately afterwards.
 
 =item C<SendText(HASHREF)>
+
+An alias for SendEmail that only supports the fields specific to sending an SMS via email. Returns true (1) on success, undef on failure.
 
  # Send an SMS-via-email.  From and to follow the same conventions as with SendEmail.
  SendText(
  {
      "from" => "user1",
      "to"   => { "5555550123@tmomail.net" => "Fake T-Mobile User" },
-     "text" => "Limit your text to 160 latin or 70 non-latin characters, please."
+     "text" => "Plz limit txt 2 160 latin or 70 non-latin characters"
  });
-
-Returns true (1) on success, undef on failure.
 
 =back
 
@@ -237,7 +235,7 @@ Returns true (1) on success, undef on failure.
 
 =item C<AddAccount(HASHREF)>
 
-Add accounts to send from or update an account already added (via the config file or otherwise).  Returns the label for the account on success, undef on failure.
+Add accounts to send from or update an account already added (via the config file, ad-hoc or previous use of C<AddAccount>).  Returns the label for the account on success, undef on failure.
 
  my $label = Common::Mailer->AddAccount(
  {
