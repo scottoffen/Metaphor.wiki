@@ -219,7 +219,7 @@ Files to be attached are expected to be stored on disk before sending, but can b
 
 An alias for SendEmail that only supports the fields specific to sending an SMS via email. Returns true (1) on success, undef on failure.
 
- # Send an SMS-via-email.  From and to follow the same conventions as with SendEmail.
+ # Send an SMS-via-email; from/to follow the same conventions as SendEmail.
  SendText(
  {
      "from" => "user1",
