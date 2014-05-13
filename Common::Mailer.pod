@@ -62,16 +62,18 @@ In your script:
      # Optional, defaults to [no subject]
      "subject" => "Email Subject",
 
-     # The data to be sent in the email, all parts are optional
-     "data" =>
-     {
-         "text"  => "the plain text part of the email",
-         "html"  => "<b>The html part of the email</b>",
-         "files" =>
-         [
-             an array of files (base64 encoded) or file paths to attach
-         ]
-     }
+     # The text part of the email (optional)
+     "text"  => "the plain text part of the email",
+
+     # The html part of the email (optional)
+     "html"  => "<b>The html part of the email</b>",
+
+     # Files to attach to the email (optional)
+     "attach" =>
+     [
+         { "filename" => "path/to/file1.pdf" },
+         { "filename" => "path/to/file2.pdf", "disposition" => "inline", "id" => "contentid" }
+     ]
 
      # Optional email headers to include
      headers =>
@@ -111,10 +113,7 @@ In your script:
      "from"    => "different",
      "to"      => { "jdoe@domain.com" => "John Doe" },
      "subject" => "Short Email",
-     "data"    =>
-     {
-         "text" => "This is a short email."
-     }
+     "text"    => "This is a short email."
  });
 
  # Send an email from an on-the-fly account
@@ -130,10 +129,7 @@ In your script:
  	 },
      "to"      => { "jdoe@domain.com" => "John Doe" },
      "subject" => "Longer Email",
-     "data" =>
-     {
-         "text"  => "This is a longer email, but still kinda short.",
-     }
+     "text"    => "This is a longer email, but still kinda short."
  });
 
 
@@ -142,24 +138,21 @@ In your script:
  {
      "to"      => { "jdoe@domain.com" => "John Doe" },
      "subject" => "Longest Email",
-     "data" =>
-     {
-         "text"  => "This is a very long email, because I'm not a huge talker.",
-     }
+     "text"  => "This is a very long email, because I'm not a huge talker."
  });
 
 
  # Send an SMS-via-email.  From and to follow the same conventions as with SendEmail.
  SendText(
  {
-	"from" => "user1",
-	"to"   => { "5555550123@tmomail.net" => "Fake T-Mobile User" },
-	"text" => "Limit your text to 160 latin or 70 non-latin characters, please."
+     "from" => "user1",
+     "to"   => { "5555550123@tmomail.net" => "Fake T-Mobile User" },
+     "text" => "Limit your text to 160 latin or 70 non-latin characters, please."
  });
 
 =head1 DESCRIPTION
 
-One-liners to easily send plain-text, alt-text and multi-part (attachments) emails.
+One-liners to easily send plain-text, alternative (html) and multi-part (attachments) formatted emails.
 
 =head2 Methods
 
@@ -192,16 +185,18 @@ Send an email to a preconfigured account - either from the config file or one yo
      # Optional, defaults to [no subject]
      "subject" => "Email Subject",
 
-     # The data to be sent in the email, all parts are optional
-     "data" =>
-     {
-         "text"  => "the plain text part of the email",
-         "html"  => "<b>The html part of the email</b>",
-         "files" =>
-         [
-             an array of files (base64 encoded) or file paths to attach
-         ]
-     }
+     # The text part of the email (optional)
+     "text"  => "the plain text part of the email",
+
+     # The html part of the email (optional)
+     "html"  => "<b>The html part of the email</b>",
+
+     # Files to attach to the email (optional)
+     "attach" =>
+     [
+         { "filename" => "path/to/file1.pdf" },
+         { "filename" => "path/to/file2.pdf", "disposition" => "inline", "id" => "contentid" }
+     ]
 
      # Optional email headers to include
      headers =>
@@ -210,15 +205,21 @@ Send an email to a preconfigured account - either from the config file or one yo
      }
  });
 
+Returns true (1) on success, undef on failure.
+
+Files are expected to be stored on disk before sending, but can be deleted immediately afterwards.
+
 =item C<SendText(HASHREF)>
 
  # Send an SMS-via-email.  From and to follow the same conventions as with SendEmail.
  SendText(
  {
-	"from" => "user1",
-	"to"   => { "5555550123@tmomail.net" => "Fake T-Mobile User" },
-	"text" => "Limit your text to 160 latin or 70 non-latin characters, please."
+     "from" => "user1",
+     "to"   => { "5555550123@tmomail.net" => "Fake T-Mobile User" },
+     "text" => "Limit your text to 160 latin or 70 non-latin characters, please."
  });
+
+Returns true (1) on success, undef on failure.
 
 =back
 
@@ -228,7 +229,7 @@ Send an email to a preconfigured account - either from the config file or one yo
 
 =item C<AddAccount(HASHREF)>
 
-Add accounts to send from or update an account already added (via config.json or otherwise).
+Add accounts to send from or update an account already added (via the config file or otherwise).  Returns the label for the account on success, undef on failure.
 
  my $label = Common::Mailer->AddAccount(
  {
