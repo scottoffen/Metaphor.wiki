@@ -9,32 +9,32 @@ Common::Mailer - Simple module for sending email and SMS-via-email (wraps Net::S
 In config.json:
 
  {
- 	...
- 	"mailer" :
- 	{
- 		"accounts" :
- 		{
- 			"default" : "user1",
- 			"user1"   :
- 			{
-				"mailhost" : "mail.domain.com",
-				"name"     : "Fake Person",
-				"address"  : "alias@domain.com",
-				"username" : "user@domain.com",
-				"password" : "cGFzc3dvcmQ="
-			}
- 		},
+     ...
+     "mailer" :
+     {
+         "accounts" :
+         {
+             "default" : "user1",
+             "user1"   :
+             {
+                 "mailhost" : "mail.domain.com",
+                 "name"     : "Fake Person",
+                 "address"  : "alias@domain.com",
+                 "username" : "user@domain.com",
+                 "password" : "cGFzc3dvcmQ="
+             }
+         },
 
- 		"lists" :
- 		{
-			"allusers" :
-			{
-				"user1@domain.com" : "Fake User1",
-				"user2@domain.com" : "Fake User2"
-			}
- 		}
- 	}
- }
+        "lists" :
+        {
+            "allusers" :
+            {
+                "user1@domain.com" : "Fake User1",
+                "user2@domain.com" : "Fake User2"
+            }
+        }
+    }
+}
 
 This entry is encouraged, but optional, as you can always configure mailer accounts on-the-fly.
 
