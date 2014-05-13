@@ -55,7 +55,7 @@ In your script:
      # with the email address as the key...
      "cc"   => { "someuser@domain.com" => "Some Other User" },
 
-     # Or with the recipeint name as the key.  Either way,
+     # ...or with the recipeint name as the key.  Either way,
      # a given email address can only occur once per recipient field.
      "bcc"  => { "Switch It Up" => "switch@domain.com" },
 
@@ -111,9 +111,28 @@ In your script:
      "from"    => "different",
      "to"      => { "jdoe@domain.com" => "John Doe" },
      "subject" => "Short Email",
+     "data"    =>
+     {
+         "text" => "This is a short email."
+     }
+ });
+
+ # Send an email from an on-the-fly account
+ SendEmail(
+ {
+ 	 "from"    =>
+ 	 {
+         "mailhost" => "mail.domain.com",
+         "name"     => "Adhoc Person",
+         "address"  => "adhoc@domain.com",
+         "username" => "adhoc@domain.com",
+         "password" => "password"
+ 	 },
+     "to"      => { "jdoe@domain.com" => "John Doe" },
+     "subject" => "Longer Email",
      "data" =>
      {
-         "text"  => "This is a short email.",
+         "text"  => "This is a longer email, but still kinda short.",
      }
  });
 
@@ -122,10 +141,10 @@ In your script:
  SendEmail(
  {
      "to"      => { "jdoe@domain.com" => "John Doe" },
-     "subject" => "Longer Email",
+     "subject" => "Longest Email",
      "data" =>
      {
-         "text"  => "This is a longer email, but still kinda short.",
+         "text"  => "This is a very long email, because I'm not a huge talker.",
      }
  });
 
@@ -139,7 +158,21 @@ Only public methods are documented.  Use undocumented methods at your own risk.
 
 =head3 Exported Methods
 
+=over 4
+
+=item C<SendEmail(HASHREF)>
+
+=item C<SendText(HASHREF)>
+
+=back
+
 =head3 Other Methods
+
+=over 4
+
+=item C<AddAccount(HASHREF)>
+
+=back
 
 =head1 AUTHOR
 
