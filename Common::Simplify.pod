@@ -2,14 +2,19 @@
 
 =head1 NAME
 
-Common::Simplify - An <L<abstract|http://en.wikipedia.org/wiki/Abstract_type> class for common object serialization
+Common::Simplify - An L<abstract|http://en.wikipedia.org/wiki/Abstract_type> class for common object serialization
 
 =head1 SYNOPSIS
 
+ use parent qw(Common::Simplify);
+
+ my $data = $self->Simplify();
 
 =head1 DESCRIPTION
 
-Description
+C<Simplify> is a helper method for data serialization. It requires no parameters, but any parameters passed are added to the C<Fields> list described below.
+
+The package that inherits from C<Simplify> should have a attribute named C<Fields> that is an arrayref (prefered) or a hashref. Each element in the arrayref (or key in the hashref) should represent a method that returns a value U<or> another attribute.
 
 =head2 Methods
 
