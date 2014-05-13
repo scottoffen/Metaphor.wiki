@@ -1,5 +1,5 @@
 ###Getting Started###
-If you want to hit the ground running, try our [Getting Started Guide](https://github.com/scottoffen/common-perl/wiki/Getting-Started).
+If you are new to Common::Perl and just want to hit the ground running, try our **new** [Getting Started Guide](https://github.com/scottoffen/common-perl/wiki/Getting-Started)!
 
 ###Module Documentation (POD)###
 
