@@ -41,7 +41,9 @@ When the C<Simplify()> method is called, the C<Fields> list (and any other items
 
 =back
 
-If the value returned is an arrayref or hashref, they are likewise traversed and any object references (as opposed to arrayref or hashref) found are either removed or, if the refered object also inherits from C<Simplify>, likewise simplified.
+If the value returned is an arrayref or hashref, they are likewise traversed and any object references (as opposed to arrayref or hashref) found are either removed or, if the referred object also inherits from C<Simplify>, likewise simplified.
+
+I<It is worth noting that any elements that begin with "Is" followed by a capital letter (such as IsActive, but not Isactive or isactive) will assign a string value of "true" or "false", depending on the truthiness of the value, instead of the actual value.>
 
 The keys and their values are returned in a data structure suitable to be serialized by any XML, JSON or YAML serializer.
 
