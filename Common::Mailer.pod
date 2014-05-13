@@ -6,7 +6,7 @@ Common::Mailer - Simple module for sending email and SMS-via-email (wraps Net::S
 
 =head1 SYNOPSIS
 
-In config.json:
+In L<config.json|https://github.com/scottoffen/common-perl/wiki/Common::Config>:
 
  {
      ...
