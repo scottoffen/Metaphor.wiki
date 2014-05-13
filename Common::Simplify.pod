@@ -9,16 +9,19 @@ Common::Simplify - An L<abstract|http://en.wikipedia.org/wiki/Abstract_type> cla
  # In your data access class package
  use parent qw(Common::Simplify);
 
+ # In your data access class constructor
+ $self->{Fields} = {}
+
  # In the script that creates an instance of your class
  my $data = $obj->Simplify();
 
 =head1 DESCRIPTION
 
-C<Simplify> is a helper method for data serialization. It requires no parameters, but any parameters passed are added to the C<Fields> list described below.
+C<Simplify> contains a helper method (of the same name) for data serialization. It requires no parameters, but any parameters passed are added to the C<Fields> list described below.
 
-The package that inherits from C<Simplify> should (but is not required to) implement an attribute named C<Fields> that is an arrayref (prefered) or a hashref. Each element in the arrayref (or key in the hashref) should represent a method that returns a value U<or> another attribute.
+The package that inherits from C<Simplify> should (but is not required to) implement an attribute named C<Fields> that is a hashref (prefered, but could also be an arrayref). Each element in the arrayref (or key in the hashref) should represent a method that returns a value U<or> another attribute.
 
-The intent of Simplify is to easily add a measure of control to the data serialization process.  It is not intended to do any deserialization.
+The intent of C<Simplify> is to easily add a measure of control to the data serialization process.  It is not intended to do any deserialization.
 
 =head2 Methods
 
@@ -28,7 +31,7 @@ Only public methods are documented.  Use undocumented methods at your own risk.
 
 =item C<Simplify()>
 
-When the C<Simplify()> method is called, the C<Fields> list (an any other items passed in as parameters) is traversed. For each element:
+When the C<Simplify()> method is called, the C<Fields> list (and any other items passed in as parameters) is traversed. For each element:
 
 =over 1
 
@@ -38,7 +41,7 @@ When the C<Simplify()> method is called, the C<Fields> list (an any other items 
 
 =back
 
-If the value returned is an arrayref or hashref, the are likewise traversed and any object references found are either removed or, if the refered object also inherits from C<Simplify>, likewise simplified.
+If the value returned is an arrayref or hashref, they are likewise traversed and any object references (as opposed to arrayref or hashref) found are either removed or, if the refered object also inherits from C<Simplify>, likewise simplified.
 
 The keys and their values are returned in a data structure suitable to be serialized by any XML, JSON or YAML serializer.
 
