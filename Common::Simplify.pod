@@ -1,1 +1,32 @@
-Documentation
+=pod
+
+=head1 NAME
+
+Common::Simplify - An "C<L<abstract|http://en.wikipedia.org/wiki/Abstract_type>>" class for common object serialization
+
+=head1 SYNOPSIS
+
+
+=head1 DESCRIPTION
+
+Description
+
+=head2 Methods
+
+Only public methods are documented.  Use undocumented methods at your own risk.
+
+=over 4
+
+=item C<Simplify()>
+
+=back
+
+=head1 AUTHOR
+
+(c) Copyright 2011-2014 Scott Offen (L<http://www.scottoffen.com/>)
+
+=head1 DEPENDENCIES
+
+None
+
+=cut
