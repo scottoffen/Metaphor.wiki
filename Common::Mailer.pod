@@ -71,9 +71,13 @@ In your script:
      # Files to attach to the email (optional)
      "attach" =>
      [
-         { "filename" => "path/to/file1.pdf" },
-         { "filename" => "path/to/file2.pdf", "disposition" => "inline", "id" => "contentid" }
-     ]
+         { "filename"      => "path/to/file1.pdf" },
+         {
+             "filename"    => "path/to/file2.pdf",
+             "disposition" => "inline",
+             "id"          => "contentid"
+         }
+     ],
 
      # Optional email headers to include
      headers =>
@@ -194,9 +198,13 @@ Send an email to a preconfigured account - either from the config file or one yo
      # Files to attach to the email (optional)
      "attach" =>
      [
-         { "filename" => "path/to/file1.pdf" },
-         { "filename" => "path/to/file2.pdf", "disposition" => "inline", "id" => "contentid" }
-     ]
+         { "filename"      => "path/to/file1.pdf" },
+         {
+             "filename"    => "path/to/file2.pdf",
+             "disposition" => "inline",
+             "id"          => "contentid"
+         }
+     ],
 
      # Optional email headers to include
      headers =>
