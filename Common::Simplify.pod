@@ -2,7 +2,7 @@
 
 =head1 NAME
 
-Common::Simplify - An "C<L<abstract|http://en.wikipedia.org/wiki/Abstract_type>>" class for common object serialization
+Common::Simplify - An <L<abstract|http://en.wikipedia.org/wiki/Abstract_type> class for common object serialization
 
 =head1 SYNOPSIS
 
