@@ -16,7 +16,7 @@ In L<config.json|https://github.com/scottoffen/common-perl/wiki/Common::Config>:
  	}
  }
 
-This entry is encouraged, but optional, as you can always override it when starting a logger.
+This entry is encouraged, but optional, as you can always override the path when starting a logger.
 
 In your script:
 
