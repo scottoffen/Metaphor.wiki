@@ -10,7 +10,7 @@ Common::Simplify - An L<abstract|http://en.wikipedia.org/wiki/Abstract_type> cla
  use parent qw(Common::Simplify);
 
  # In your data access class constructor
- $self->{Fields} = {}
+ $self->{Fields} = { Id => 1, Label => 1, Url => 1 };
 
  # In the script that creates an instance of your class
  my $data = $obj->Simplify();
