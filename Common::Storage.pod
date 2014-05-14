@@ -153,6 +153,14 @@ I might consider rewriting C<CreateFolder> and C<DeleteFolder> using C<L<File::P
 
 =head1 DEPENDENCIES
 
-L<MIME::Base64|http://search.cpan.org/~gaas/MIME-Base64-3.14/Base64.pm> and L<Fcntl|http://search.cpan.org/~rjbs/perl-5.18.2/ext/Fcntl/Fcntl.pm>
+=over 1
+
+=item * L<Common::Util|http://https://github.com/scottoffen/common-perl/wiki/Common::Util>
+
+=item * L<MIME::Base64|http://search.cpan.org/~gaas/MIME-Base64-3.14/Base64.pm>
+
+=item * L<Fcntl|http://search.cpan.org/~rjbs/perl-5.18.2/ext/Fcntl/Fcntl.pm>
+
+=back
 
 =cut
