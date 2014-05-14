@@ -91,19 +91,11 @@ Common::Util - All kinds of fun little utility methods that get used all the fre
 
     our @EXPORT = qw(SomeExportedMethod1 SomeExportedMethod2);
 
-    sub SomeExportedMethod1
+    sub SomeExportedMethod
     {
         # if this method was called via a package or object
         # this removes that reference from the argument list
-        my @args = Declassify(\@_);
-    }
-
-    sub SomeExportedMethod2
-    {
-        # if this method was called via a package or object
-        # this removes that reference from the argument list
-        # unless it isa->('Foo::Bar')
-        my @args = Declassify(\@_, 'Foo::Bar');
+        my @args = Declassify(\@_, __PACKAGE__);
     }
 
 =head1 DESCRIPTION
