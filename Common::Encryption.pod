@@ -2,7 +2,7 @@
 
 =head1 NAME
 
-Common::Encryption - Encryption wrapper and comparator for Bcrypt
+Common::Encryption - Both a convinience wrapper for bcrypt, as well as a way to insulate the rest of the Common framework should I decide to use a different encryption method in the future.
 
 =head1 SYNOPSIS
 
@@ -33,8 +33,6 @@ Common::Encryption - Encryption wrapper and comparator for Bcrypt
 =head1 DESCRIPTION
 
 Use C<Encrypt()> to encrypt a value using bcrypt, and it returns the encrypted value and the salt used to do the encryption.  Store those values somewhere, and then later you can test if an unencrypted value matches the encrypted value using C<Matches()>.
-
-This is both a convinience wrapper for bcrypt, as well as a way to insulate the rest of the Common framework should I decide to use a different encryption method in the future.
 
 =head2 Methods
 
