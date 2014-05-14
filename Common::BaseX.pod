@@ -85,6 +85,10 @@ At some point I'd like to implement methods that would convert plain text to/fro
 
 =head1 DEPENDENCIES
 
-L<Common::Logging|https://github.com/scottoffen/Common-Perl/wiki/Common::Logging>
+=over 1
+
+=item * L<Common::Logging|https://github.com/scottoffen/Common-Perl/wiki/Common::Logging>
+
+=back
 
 =cut
