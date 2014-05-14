@@ -2,7 +2,7 @@
 
 =head1 NAME
 
-Common::Database - Simplifies connecting to a MySQL database and execution of SQL statements.
+Common::Database - Both a convenience wrapper for executing queries against a MySQL database as well as a way to insulate the rest of the L<Common::Perl|https://github.com/scottoffen/common-perl> framework should I decide to use a different RDBMS in the future.
 
 =head1 SYNOPSIS
 
@@ -17,15 +17,14 @@ In L<config.json|https://github.com/scottoffen/common-perl/wiki/Common::Config>:
  			"host"     : "host:port",
  			"schema"   : "schema-name",
  			"username" : "username",
- 			"password" : "cGFzc3dvcmQ=",
- 			"salt"     : "salt"
+ 			"password" : "cGFzc3dvcmQ="
  		}
  	}
  }
 
 In your script:
 
- use Common::Database; # Exports Fetch, Execute and Salt
+ use Common::Database; # Exports Fetch and Execute
 
  my $id = Common::Database->AddConnection(
  {
@@ -91,10 +90,6 @@ Executes the QUERY passed in with the BINDINGS provided using the connection spe
 
 Any error produced by the connection and execution of the query can be retrieved via C<GetLastError()>.
 
-=item C<Salt([DB])>
-
-Returns the value of C<salt> for the DB specified.  If no DB is specified, it uses the default.  If no C<salt> value exists, returns undef.
-
 =back
 
 =head3 Other Methods
@@ -106,7 +101,6 @@ Returns the value of C<salt> for the DB specified.  If no DB is specified, it us
  my $id = Common::Database->AddConnection(
  {
  	"id"       => "mydb",
- 	"salt"     => "sammy",
  	"host"     => "localhost",
  	"schema"   => "my_schema",
  	"username" => "myusername",
@@ -117,7 +111,7 @@ If successful, C<$id> should contain the string "mydb".  You can pass this value
 
 You can also pass C<$id> as the last parameter to C<Fetch()> or C<Execute()> to specify that you want to use that connection instead of the default connection.
 
-Both C<salt> and C<id> are optional parameters in the hashref.  If omitted, an id will be created and returned.
+C<id> is an optional parameter in the hashref.  If omitted, an id will be created and returned.
 
 =item C<GetLastError()>
 
