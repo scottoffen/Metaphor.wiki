@@ -143,6 +143,12 @@ All logs are closed nicely when script execution is complete, so it is only nece
 
 =head1 DEPENDENCIES
 
-L<Common::Config|https://github.com/scottoffen/common-perl/wiki/Common::Config> and L<Common::Storage|https://github.com/scottoffen/common-perl/wiki/Common::Storage>
+=over 1
+
+=item * L<Common::Config|https://github.com/scottoffen/common-perl/wiki/Common::Config>
+
+=item * L<Common::Storage|https://github.com/scottoffen/common-perl/wiki/Common::Storage>
+
+=back
 
 =cut
