@@ -1,0 +1,61 @@
+=pod
+
+=head1 NAME
+
+Common::Encryption - Encryption wrapper and comparator for Bcrypt
+
+=head1 SYNOPSIS
+
+ # You can export nothing, or export methods individually, or get them all
+ use Common::Encryption qw(:all);
+
+ my $password = "password";
+ my ($hash1, $salt1) = Encrypt($password);
+ my ($hash2, $salt2) = Encrypt($password);
+
+ # First Match
+ my $match1 = ((Matches($password, $salt1, $hash1)) ? "pass" : "fail";
+
+ # Second Match
+ my $match2 = (Matches($password, $salt2, $hash2)) ? "pass" : "fail";
+
+ # Third Match
+ my $match3 = (Matches($password, $salt1, $hash2)) ? "fail" : "pass";
+
+ # Fourth Match
+ my $match4 = (Matches($password, $salt2, $hash1)) ? "fail" : "pass";
+
+ print "1 : $match1\n"; # pass
+ print "2 : $match2\n"; # pass
+ print "3 : $match3\n"; # fail
+ print "4 : $match4\n"; # fail
+
+=head1 DESCRIPTION
+
+Use C<Encrypt()> to encrypt a value using bcrypt, and it returns the encrypted value and the salt used to do the encryption.  Store those values somewhere, and then later you can test if an unencrypted value matches the encrypted value using C<Matches()>.
+
+This is both a convinience wrapper for bcrypt, as well as a way to insulate the rest of the Common framework should I decide to use a different encryption method in the future.
+
+=head2 Methods
+
+Only public methods are documented.
+
+=over 12
+
+=item C<Encrypt(VALUE)>
+
+=item C<MATCHES(VALUE, SALT, ENCRYPTED_VALUE)>
+
+=back
+
+=head1 AUTHOR
+
+(c) Copyright 2011-2014 Scott Offen (L<http://www.scottoffen.com/>)
+
+=head1 DEPENDENCIES
+
+L<Common::Util|https://github.com/scottoffen/Common-Perl/wiki/Common::Util>
+
+L<Crypt::Eksblowfish::Bcrypt|https://http://search.cpan.org/~zefram/Crypt-Eksblowfish-0.009/lib/Crypt/Eksblowfish/Bcrypt.pm>
+
+=cut
