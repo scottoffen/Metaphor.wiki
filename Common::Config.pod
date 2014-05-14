@@ -6,10 +6,10 @@ Common::Config - Locates and loads a JSON or XML configuration file.
 
 =head1 SYNOPSIS
 
-    use Common::Config; # Exports GetConfig and LoadConfig
+ use Common::Config; # Exports GetConfig and LoadConfig
 
-    my $config1 = GetConfig();
-    my $config2 = LoadConfig("config.xml");
+ my $config1 = GetConfig();
+ my $config2 = LoadConfig("config.xml");
 
 =head1 DESCRIPTION
 
