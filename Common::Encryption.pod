@@ -2,7 +2,7 @@
 
 =head1 NAME
 
-Common::Encryption - Both a convinience wrapper for L<bcrypt|http://en.wikipedia.org/wiki/Bcrypt>, as well as a way to insulate the rest of the L<Common::Perl|https://github.com/scottoffen/common-perl> framework should I decide to use a different encryption method in the future.
+Common::Encryption - Both a convenience wrapper for L<bcrypt|http://en.wikipedia.org/wiki/Bcrypt>, as well as a way to insulate the rest of the L<Common::Perl|https://github.com/scottoffen/common-perl> framework should I decide to use a different encryption method in the future.
 
 =head1 SYNOPSIS
 
