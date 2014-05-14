@@ -189,6 +189,12 @@ Implement the L<Luhn algorithm|http://en.wikipedia.org/wiki/Luhn_algorithm> in I
 
 =head1 DEPENDENCIES
 
-None
+=over 1
+
+=item * L<Time::HiRes|http://perldoc.perl.org/Time/HiRes.html>
+
+=item * L<Scalar::Util|http://perldoc.perl.org/Scalar/Util.html>
+
+=back
 
 =cut
