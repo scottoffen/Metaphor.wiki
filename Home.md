@@ -1,7 +1,12 @@
-###Getting Started###
+### Getting Started ###
+
 If you are new to Common::Perl and just want to hit the ground running, try our **new** [Getting Started Guide](https://github.com/scottoffen/common-perl/wiki/Getting-Started)!
 
-###Module Documentation (POD)###
+### Opinions ###
+
+- **Prefer JSON** : While all the modules are able to use YAML and XML - and can even be expanded to use other data exchange formats - Common::Perl was designed with JSON in mind.
+
+### Module Documentation (POD) ###
 
 You can find the POD for each module below.  Keep in mind that these pages might be more up-to-date than the POD in the modules themselves as I clarify or update them with known issues between releases.
 
