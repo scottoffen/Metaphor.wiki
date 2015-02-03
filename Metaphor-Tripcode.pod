@@ -42,15 +42,13 @@ The algorithm used to generate the tripcode is outlined below, and is a variatio
 
 [1] By deriving salt from the name instead of the password, we decrease the statistical likelihood that two people who use the same password will have generated the same tripcode, and that two identical tripcodes will have been resultant of the same password.
 
-=head2 Methods
+=head2 Exported Methods
 
 Only public methods are documented.
 
 =over 12
 
 =item C<GetTripcode(NameAndPassword [, TripcodeSeperator])>
-
-I<[Exported]>
 
 The I<NameAndPassword> input string is expected to be in the format of 'name#password'.  Returns a string with the tripcode in the format of 'name!tripcode'.  Returns I<undef> if the input string cannot be parsed.
 

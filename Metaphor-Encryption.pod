@@ -58,7 +58,7 @@ Pass it an unencrypted value, the salt to use in the encryption, and the encrypt
 
 =over 1
 
-=item * L<Metaphor::Util|https://github.com/scottoffen/Metaphor-Perl/wiki/Metaphor::Util>
+=item * L<Metaphor::Util|https://github.com/scottoffen/Metaphor/wiki/Metaphor::Util>
 
 =item * L<Crypt::Eksblowfish::Bcrypt|https://http://search.cpan.org/~zefram/Crypt-Eksblowfish-0.009/lib/Crypt/Eksblowfish/Bcrypt.pm>
 

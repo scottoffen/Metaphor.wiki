@@ -6,7 +6,7 @@ Metaphor::Mailer - Simple module for sending email and SMS-via-email (wraps Net:
 
 =head1 SYNOPSIS
 
-In L<config.json|https://github.com/scottoffen/Metaphor-perl/wiki/Metaphor::Config>:
+In L<config.json|https://github.com/scottoffen/Metaphor/wiki/Metaphor::Config>:
 
  {
      ...
@@ -261,17 +261,17 @@ When calling C<SendEmail> with an ad-hoc account, the account is added behind th
 
 =over 1
 
-=item * L<Metaphor::Config|https://github.com/scottoffen/Metaphor-perl/wiki/Metaphor::Config>
+=item * L<Metaphor::Config|https://github.com/scottoffen/Metaphor/wiki/Metaphor::Config>
 
-=item * L<Metaphor::Logging|https://github.com/scottoffen/Metaphor-perl/wiki/Metaphor::Logging>
+=item * L<Metaphor::Logging|https://github.com/scottoffen/Metaphor/wiki/Metaphor::Logging>
 
-=item * L<Metaphor::Storage|https://github.com/scottoffen/Metaphor-perl/wiki/Metaphor::Storage>
+=item * L<Metaphor::Storage|https://github.com/scottoffen/Metaphor/wiki/Metaphor::Storage>
 
-=item * L<Metaphor::Util|https://github.com/scottoffen/Metaphor-perl/wiki/Metaphor::Util>
+=item * L<Metaphor::Util|https://github.com/scottoffen/Metaphor/wiki/Metaphor::Util>
 
 =item * L<Encode|http://perldoc.perl.org/Encode.html>
 
-=item * L<Mail::RFC822::Address|https://github.com/scottoffen/Metaphor-perl/blob/master/Mail/RFC822/Address.pm>
+=item * L<Mail::RFC822::Address|https://github.com/scottoffen/Metaphor/blob/master/Mail/RFC822/Address.pm>
 
 =item * L<MIME::Base64|http://perldoc.perl.org/MIME/Base64.html>
 

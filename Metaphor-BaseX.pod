@@ -87,7 +87,7 @@ At some point I'd like to implement methods that would convert plain text to/fro
 
 =over 1
 
-=item * L<Metaphor::Logging|https://github.com/scottoffen/Metaphor-Perl/wiki/Metaphor::Logging>
+=item * L<Metaphor::Logging|https://github.com/scottoffen/Metaphor/wiki/Metaphor::Logging>
 
 =back
 

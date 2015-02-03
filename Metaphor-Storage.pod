@@ -84,7 +84,7 @@ Be aware, however, that a folders existence does not automatically mean that you
 
 =item C<DeleteFolder(PATH)>
 
-Attempts to delete the folder specified by PATH and all files and folders underneath it. Returns true (1) on success and false (0, and sets $! (errno)) on failure.
+Attempts to delete the folder specified by PATH and (recursively) all files and folders underneath it. Returns true (1) on success and false (0, and sets $! (errno)) on failure.
 
  unless (DeleteFolder($folder))
  {
@@ -155,7 +155,7 @@ I might consider rewriting C<CreateFolder> and C<DeleteFolder> using C<L<File::P
 
 =over 1
 
-=item * L<Metaphor::Util|http://https://github.com/scottoffen/Metaphor-perl/wiki/Metaphor::Util>
+=item * L<Metaphor::Util|http://https://github.com/scottoffen/Metaphor/wiki/Metaphor::Util>
 
 =item * L<MIME::Base64|http://search.cpan.org/~gaas/MIME-Base64-3.14/Base64.pm>
 

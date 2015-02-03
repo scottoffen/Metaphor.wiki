@@ -6,7 +6,7 @@ Metaphor::Database - Both a convenience wrapper for executing queries against a 
 
 =head1 SYNOPSIS
 
-In L<config.json|https://github.com/scottoffen/Metaphor-perl/wiki/Metaphor::Config>:
+In L<config.json|https://github.com/scottoffen/Metaphor/wiki/Metaphor::Config>:
 
  {
  	...
@@ -21,6 +21,8 @@ In L<config.json|https://github.com/scottoffen/Metaphor-perl/wiki/Metaphor::Conf
  		}
  	}
  }
+
+Note that passwords in the config file are expected to be L<base64-encoded|http://perldoc.perl.org/MIME/Base64.html>.
 
 In your script:
 
@@ -141,6 +143,6 @@ If DB is an id that refers to a connection configuration, that connection config
 
 =head1 DEPENDENCIES
 
-L<Metaphor::Config|https://github.com/scottoffen/Metaphor-perl/wiki/Metaphor::Config> and L<Metaphor::Logging|https://github.com/scottoffen/Metaphor-perl/wiki/Metaphor::Logging>
+L<Metaphor::Config|https://github.com/scottoffen/Metaphor/wiki/Metaphor::Config> and L<Metaphor::Logging|https://github.com/scottoffen/Metaphor/wiki/Metaphor::Logging>
 
 =cut
