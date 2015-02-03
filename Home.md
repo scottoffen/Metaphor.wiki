@@ -1,6 +1,6 @@
 ## Quick Start Guide ##
 
-Want to get up and running fast? Chomping at the bit, so to speak? Rush over to the Quick Start Guide and get your groove on.
+Want to get up and running fast? Chomping at the bit, so to speak? Rush over to the [Quick Start Guide](https://github.com/scottoffen/Metaphor/wiki/Quick-Start-Guide) and get your groove on.
 
 ## Guided Tutorials ##
 
