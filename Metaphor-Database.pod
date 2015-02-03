@@ -2,7 +2,7 @@
 
 =head1 NAME
 
-Metaphor::Database - Both a convenience wrapper for executing queries against a MySQL database as well as a way to insulate the rest of the L<Metaphor::Perl|https://github.com/scottoffen/Metaphor-perl> framework should I decide to use a different RDBMS in the future.
+Metaphor::Database - Both a convenience wrapper for executing queries against a MySQL database as well as a way to insulate the rest of the L<Metaphor|https://github.com/scottoffen/Metaphor> framework should I decide to use a different RDBMS in the future.
 
 =head1 SYNOPSIS
 
