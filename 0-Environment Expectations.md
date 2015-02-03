@@ -1,27 +1,3 @@
-Metaphor encourages the [separation of concerns](http://en.wikipedia.org/wiki/Separation_of_concerns) by providing (a) patterns for encapsulating data access business logic in Perl modules, and (b) patterns for exposing resources (the data) externally via web services.
-
-```
-      RDBMS        |         Perl Modules and Services
-+--------------+   |   +--------------+       +--------------+
-|   Database   | <-|-> | Data Modules | <---> | Web Services |
-+--------------+   |   +--------------+       +--------------+
-                   |
-```
-
-This tutorial will demonstrate those patterns by walking you through creating and exposing a simple example resource (a table in a MySQL database) via a RESTful interface.
-
-### Intended Audience ###
-
-- You should be familiar with the [Perl programming language](https://www.perl.org/) at an intermediate level (or a beginner who is *very* adept at looking things up that they don't understand).
-
-- You should be familiar enough with [MySQL](http://www.mysql.com/) to authenticate to a schema, create a table and follow along with simple `select`, `insert`, `update` and `delete` statements.
-
-- You should be familiar with the principles of [ROA]((http://en.wikipedia.org/wiki/Resource-oriented_architecture)) and making `REST` requests.
-
-- You should be familiar with the [JSON](http://www.json.org/) data-interchange format.
-
-> The [Postman Chrome extension](https://chrome.google.com/webstore/detail/postman-rest-client/fdmmgilgnpjigdojojpjoooidkmcomcm/details?hl=en) is an excellent tool to use during the development and testing of your RESTful API. I would highly recommend using it.
-
 ### Environment Expectations ###
 
 The tutorial assumes several things about your environment. If your environment differs from these expectations, the tutorial steps may also differ slightly for you. It is your responsibility to know where your environment differs and how those differences impact you.

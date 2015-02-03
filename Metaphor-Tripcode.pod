@@ -2,11 +2,11 @@
 
 =head1 NAME
 
-Common::Tripcode - Implements a basic tripcode algorithm for pseudo-registration systems.
+Metaphor::Tripcode - Implements a basic tripcode algorithm for pseudo-registration systems.
 
 =head1 SYNOPSIS
 
-    use Common::Tripcode; # exports GetTripcode by default
+    use Metaphor::Tripcode; # exports GetTripcode by default
 
     my $tripcode = GetTripcode('name#password');
     print $tripcode;
@@ -56,7 +56,7 @@ The I<NameAndPassword> input string is expected to be in the format of 'name#pas
 
 The default tripcode separator is the bang (!).  An alternate tripcode separator can be passed in as a second argument, in which case it will be used instead.
 
-    use Common::Tripcode;
+    use Metaphor::Tripcode;
 
     my $tripcode1 = GetTripcode('name#password');
     my $tripcode2 = GetTripcode('name#password', '%');

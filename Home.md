@@ -1,23 +1,13 @@
-### Getting Started ###
+## Quick Start Guide ##
 
-If you are new to Common::Perl and just want to hit the ground running, try our **new** [Getting Started Guide](https://github.com/scottoffen/common-perl/wiki/Getting-Started)!
+Want to get up and running fast? Chomping at the bit, so to speak? Rush over to the Quick Start Guide and get your groove on.
 
-### Opinions ###
+## Guided Tutorials ##
 
-- **Prefer JSON** : While all the modules are able to use YAML and XML - and can even be expanded to use other data exchange formats - Common::Perl was designed with JSON in mind.
+Want a more guided approach to learning Metaphor? Follow these step by step tutorials.
 
-### Module Documentation (POD) ###
+[todo]
 
-You can find the POD for each module below.  Keep in mind that these pages might be more up-to-date than the POD in the modules themselves as I clarify or update them with known issues between releases.
+## POD Documentation ##
 
-- [Common::BaseX](https://github.com/scottoffen/Common-Perl/wiki/Common::BaseX)
-- [Common::Config](https://github.com/scottoffen/Common-Perl/wiki/Common::Config)
-- [Common::Database](https://github.com/scottoffen/Common-Perl/wiki/Common::Database)
-- [Common::Logging](https://github.com/scottoffen/Common-Perl/wiki/Common::Logging)
-- [Common::Mailer](https://github.com/scottoffen/Common-Perl/wiki/Common::Mailer)
-- [Common::REST](https://github.com/scottoffen/Common-Perl/wiki/Common::REST)
-- [Common::Simplify](https://github.com/scottoffen/Common-Perl/wiki/Common::Simplify)
-- [Common::Storage](https://github.com/scottoffen/Common-Perl/wiki/Common::Storage)
-- [Common::Swagger](https://github.com/scottoffen/Common-Perl/wiki/Common::Swagger)
-- [Common::Tripcode](https://github.com/scottoffen/Common-Perl/wiki/Common::Tripcode)
-- [Common::Util](https://github.com/scottoffen/Common-Perl/wiki/Common::Util)
+All pages begining with the word *Metaphor* contain the [plain old documentation (POD)](http://en.wikipedia.org/wiki/Plain_Old_Documentation) for the module whose name follows - because git seems to choke on file names that contain the double colon (::).

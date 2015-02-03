@@ -1,1 +1,50 @@
-Documentation
+=pod
+
+=head1 NAME
+
+Metaphor::REST
+
+=head1 SYNOPSIS
+
+ use Metaphor::REST;
+
+
+=head1 DESCRIPTION
+
+Simple.
+
+=head2 Methods
+
+Only public methods are documented.
+
+=over 12
+
+=item C<Route>
+
+=item C<SetContent>
+
+=back
+
+=head1 AUTHOR
+
+(c) Copyright 2011-2014 Scott Offen (L<http://www.scottoffen.com/>)
+
+=head1 DEPENDENCIES
+
+=over 1
+
+=item * L<JSON::PP|http://search.cpan.org/~makamaka/JSON-PP-2.27203/lib/JSON/PP.pm>
+
+=item * L<YAML::XS|http://search.cpan.org/~ingy/YAML-LibYAML-0.59/lib/YAML/XS.pod>
+
+=item * L<XML::Simple|http://search.cpan.org/~grantm/XML-Simple-2.20/lib/XML/Simple.pm>
+
+=item * L<Data::Dumper|http://search.cpan.org/~smueller/Data-Dumper-2.154/Dumper.pm>
+
+=item * L<Try::Tiny|http://search.cpan.org/~doy/Try-Tiny-0.22/lib/Try/Tiny.pm>
+
+=item * L<Scalar::Util|http://search.cpan.org/~pevans/Scalar-List-Utils-1.41/lib/Scalar/Util.pm>
+
+=back
+
+=cut

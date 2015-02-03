@@ -2,15 +2,15 @@
 
 =head1 NAME
 
-Common::Util - All kinds of fun little utility methods that get used all the freaking time!
+Metaphor::Util - All kinds of fun little utility methods that get used all the freaking time!
 
 =head1 SYNOPSIS
 
-    use Common::Util; # Exports all methods by default
+    use Metaphor::Util; # Exports all methods by default
 
-    use Common::Util(':generators'); # Only exports generators
-    use Common::Util(':formatters'); # Only exports formatters
-    use Common::Util(':validators'); # Only exports validators
+    use Metaphor::Util(':generators'); # Only exports generators
+    use Metaphor::Util(':formatters'); # Only exports formatters
+    use Metaphor::Util(':validators'); # Only exports validators
 
     #----- G E N E R A T O R S -----#
 
@@ -100,7 +100,7 @@ Common::Util - All kinds of fun little utility methods that get used all the fre
 
 =head1 DESCRIPTION
 
-An assortment of common helper methods for generating, formatting, and validating data.
+An assortment of Metaphor helper methods for generating, formatting, and validating data.
 
 =head2 Methods
 
