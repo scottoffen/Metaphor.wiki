@@ -65,7 +65,7 @@ Only public methods are documented.  Use undocumented methods at your own risk.
 =item C<Execute(QUERY[, BINDINGS, DB])>
 
  # Execute returns 0 on failure, number of rows affected on success
- Execute("insert into customers (id, fname, lname), (?, ?)", [1, "Bart", "Simpson"]);
+ Execute("insert into customers (id, fname, lname), (?, ?, ?)", [1, "Bart", "Simpson"]);
 
 BINDINGS is presumed to be an C<ARRAYREF>.  So, if there is a second parameter, and the second parameters isn't an array ref, the second parameter is assumed to be a database id.  If no DB is specified, the default is used.
 
