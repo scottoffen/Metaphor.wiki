@@ -10,4 +10,4 @@ Want a more guided approach to learning Metaphor? Follow these step by step tuto
 
 ## POD Documentation ##
 
-All pages begining with the word *Metaphor* contain the [plain old documentation (POD)](http://en.wikipedia.org/wiki/Plain_Old_Documentation) for the module whose name follows - because git seems to choke on file names that contain the double colon (::).
+All pages begining with the word *Metaphor* contain the [plain old documentation (POD)](http://en.wikipedia.org/wiki/Plain_Old_Documentation) for the module whose name follows - because GitHub seems to choke on file names that contain the double colon (::). Or any colon, for that matter.
