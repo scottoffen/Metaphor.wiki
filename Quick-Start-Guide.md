@@ -37,7 +37,6 @@ My template for a REST service looks like this:
 #!/usr/bin/perl -T
 use strict;
 use warnings;
-use CGI qw(:standard);
 
 #------------------------------------------------------------------------------#
 # Initialization                                                               #
@@ -159,7 +158,6 @@ Putting all the pieces together results in a simple test REST service. Making su
 #!/usr/bin/perl -T
 use strict;
 use warnings;
-use CGI qw(:standard);
 
 #----------------------------------------------------------------------------------#
 # Initialization                                                                   #
