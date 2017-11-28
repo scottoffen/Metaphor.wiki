@@ -170,11 +170,10 @@ For the `Example::User` module, here is what our modules section will look like.
 # Pragmas and modules to use                                                       #
 #----------------------------------------------------------------------------------#
 	use strict;
-	use Common::Database;
-	use Common::Encryption qw(:all);
-	use Common::Logging;
-	use Common::Util;
+	use Metaphor::Database;
+	use Metaphor::Encryption qw(:all);
+	use Metaphor::Logging;
+	use Metaphor::Util;
 	use Scalar::Util qw(blessed);
-	use parent qw(Common::Simplify);
 #----------------------------------------------------------------------------------#
 ```
